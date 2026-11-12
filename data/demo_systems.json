@@ -1,0 +1,56 @@
+[
+  {
+    "id": "hirefast",
+    "name": "HireFast",
+    "description": {
+      "en": "Reads résumés and ranks job applicants from best to worst so recruiters only look at the top candidates.",
+      "fr": "Lit les CV et classe les candidats du meilleur au moins bon pour que les recruteurs ne regardent que les premiers."
+    },
+    "sector": "employment",
+    "org_type": "private_business",
+    "province": "ON",
+    "employee_count": null,
+    "decides_about_people": true,
+    "uses_personal_info": true,
+    "is_generative": false,
+    "talks_to_public": false,
+    "posting_discloses_ai": null,
+    "human_review_available": null
+  },
+  {
+    "id": "askmaple",
+    "name": "AskMaple",
+    "description": {
+      "en": "A chatbot on a home goods store website that answers questions about products, orders and returns.",
+      "fr": "Un agent conversationnel sur le site d'un magasin d'articles de maison qui répond aux questions sur les produits, les commandes et les retours."
+    },
+    "sector": "retail",
+    "org_type": "private_business",
+    "province": "ON",
+    "employee_count": 120,
+    "decides_about_people": false,
+    "uses_personal_info": true,
+    "is_generative": true,
+    "talks_to_public": true,
+    "posting_discloses_ai": null,
+    "human_review_available": true
+  },
+  {
+    "id": "benefitcheck",
+    "name": "BenefitCheck",
+    "description": {
+      "en": "Pre-screens applications for a federal benefit program and flags which ones look eligible before an officer reviews them.",
+      "fr": "Présélectionne les demandes d'un programme de prestations fédéral et signale celles qui semblent admissibles avant l'examen par un agent."
+    },
+    "sector": "public_services",
+    "org_type": "federal_government",
+    "province": null,
+    "employee_count": null,
+    "decides_about_people": true,
+    "uses_personal_info": true,
+    "is_generative": false,
+    "talks_to_public": false,
+    "posting_discloses_ai": null,
+    "human_review_available": true
+  }
+]

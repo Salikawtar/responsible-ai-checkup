@@ -43,7 +43,7 @@ flowchart LR
 | Registry | The AI systems being checked and their facts | `data/registry.json` |
 | Rule packs | The rules, grouped by topic | `rules/*.yaml` |
 | Audit log | Every reviewer action, never edited or deleted | `data/audit_log.jsonl` |
-| Translations | Every label in EN and FR | `app/i18n/*.json` |
+| Translations | Every label in EN and FR | `app/locales/*.json` |
 
 ## How the checker decides
 
@@ -75,7 +75,7 @@ Proposed laws (for example Bill C-36) are shown as "coming", never as "not met".
 ```
 responsible-ai-checkup/
   app/          screens and logic
-    i18n/       EN and FR text
+    locales/    EN and FR text
   rules/        one YAML file per rule pack
   data/         demo systems, audit log
   tests/        automatic tests
