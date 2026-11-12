@@ -33,3 +33,11 @@ Each entry says what we decided and why. Newest at the bottom.
 ## D8. Repo doubles as a learning guide (Nov 12, 2026)
 - The `docs/` folder explains architecture, steps and decisions in plain words.
 - Why: Kawtar wants to understand every step, and it shows process to recruiters.
+
+## D9. Rebuild the foundation step by step (Nov 12, 2026)
+- Code from an earlier session existed only in Claude's workspace. Kawtar chose to rebuild it from scratch instead of importing it.
+- Why: so every piece is built in front of her and explained in the step files.
+
+## D10. Facts can be unknown (Nov 12, 2026)
+- Each fact on a system card is yes, no, a value, or unknown (`null`). Unknown is never treated as no.
+- Why: treating unknown as no would make the app accuse people unfairly. Unknown facts become follow-up questions in step 3.
