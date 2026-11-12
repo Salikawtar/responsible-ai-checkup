@@ -1,0 +1,278 @@
+# Rule pack: Privacy (private sector)
+# Covers the federal law (PIPEDA), Quebec's automated decision rule, one good practice, and one proposed bill.
+#
+# Who PIPEDA covers, in plain words:
+#   - businesses handling personal information in commercial activities (customers, the public)
+#   - employee and job applicant information ONLY for federally regulated businesses (banks, airlines, telecoms)
+#   - not inside Quebec, British Columbia or Alberta, which have their own similar laws
+# That is why the PIPEDA rules below use applies_if_any.
+
+pack: privacy
+name:
+  en: Privacy (businesses)
+  fr: Vie privée (entreprises)
+summary:
+  en: Privacy rules for businesses whose AI tool uses personal information.
+  fr: Règles de protection des renseignements personnels pour les entreprises dont l'outil d'IA en utilise.
+checked_on: 2026-11-12
+
+rules:
+  - id: PIPEDA-ACCOUNTABILITY
+    title:
+      en: Name a person responsible for privacy
+      fr: Désigner une personne responsable de la vie privée
+    binding: law
+    source:
+      name: PIPEDA, Schedule 1, Principle 1 (Accountability)
+      citation: PIPEDA Sch. 1, cl. 4.1
+      url: https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/
+      in_force: 2004-01-01
+    verification:
+      level: official
+      note: Principle wording read on the Privacy Commissioner's site (Nov 12, 2026). Scope conditions to confirm against PIPEDA s. 4 and s. 26(2)(b) exemption orders.
+    applies_if: &pipeda_scope
+      org_type: private_business
+      uses_personal_info: true
+      province: {not_in: [QC, BC, AB]}
+    applies_if_any: &pipeda_any
+      - whose_info: {in: [customers, public]}
+      - federally_regulated: true
+    requirement:
+      privacy_officer_named: true
+    follow_up:
+      - fact: whose_info
+        why:
+          en: The federal privacy law covers customer information, but covers employee and applicant information only for federally regulated businesses.
+          fr: La loi fédérale vise les renseignements des clients, mais ceux des employés et candidats seulement pour les entreprises de compétence fédérale.
+      - fact: federally_regulated
+        why:
+          en: Banks, airlines, telecoms and similar businesses follow the federal privacy law for their employees too.
+          fr: Les banques, transporteurs aériens, entreprises de télécommunication et autres suivent aussi la loi fédérale pour leurs employés.
+      - fact: privacy_officer_named
+        why:
+          en: The law requires someone to be accountable for how personal information is handled.
+          fr: La loi exige qu'une personne soit responsable de la gestion des renseignements personnels.
+    explain:
+      en: A business is responsible for the personal information it controls and must appoint someone accountable for following the privacy principles.
+      fr: Une entreprise est responsable des renseignements personnels qu'elle détient et doit désigner une personne chargée de faire respecter les principes de protection.
+    fix:
+      en: Name a privacy lead for this tool and publish how to contact them.
+      fr: Désigner un responsable de la vie privée pour cet outil et publier ses coordonnées.
+
+  - id: PIPEDA-CONSENT
+    title:
+      en: Tell people what their information is used for and get their consent
+      fr: Informer les personnes de l'utilisation de leurs renseignements et obtenir leur consentement
+    binding: law
+    source:
+      name: PIPEDA, Schedule 1, Principles 2 and 3 (Identifying purposes, Consent)
+      citation: PIPEDA Sch. 1, cl. 4.2 and 4.3; s. 6.1
+      url: https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/
+      in_force: 2004-01-01
+    verification:
+      level: official
+      note: Principle wording read on the Privacy Commissioner's site (Nov 12, 2026). Consent has exceptions (s. 7) that this simple check does not model.
+    applies_if: *pipeda_scope
+    applies_if_any: *pipeda_any
+    requirement:
+      consent_for_ai_use: true
+    follow_up:
+      - fact: consent_for_ai_use
+        why:
+          en: People must know and agree to how their personal information is used, including by an AI tool.
+          fr: Les personnes doivent connaître et accepter l'utilisation de leurs renseignements, y compris par un outil d'IA.
+    explain:
+      en: The purposes must be identified at or before collection, and the person's knowledge and consent are required to collect, use or disclose their personal information, with limited exceptions.
+      fr: Les fins doivent être précisées au plus tard lors de la collecte, et la personne doit être informée et consentir à la collecte, à l'utilisation ou à la communication de ses renseignements, sauf exceptions limitées.
+    fix:
+      en: Explain in plain words, before collecting, that the information will be processed by an AI tool and why, and record consent.
+      fr: Expliquer simplement, avant la collecte, que les renseignements seront traités par un outil d'IA et pourquoi, et consigner le consentement.
+
+  - id: PIPEDA-SAFEGUARDS
+    title:
+      en: Protect personal information with security that fits its sensitivity
+      fr: Protéger les renseignements personnels par des mesures adaptées à leur sensibilité
+    binding: law
+    source:
+      name: PIPEDA, Schedule 1, Principle 7 (Safeguards)
+      citation: PIPEDA Sch. 1, cl. 4.7
+      url: https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/
+      in_force: 2004-01-01
+    verification:
+      level: official
+      note: Principle wording read on the Privacy Commissioner's site (Nov 12, 2026).
+    applies_if: *pipeda_scope
+    applies_if_any: *pipeda_any
+    requirement:
+      safeguards_in_place: true
+    follow_up:
+      - fact: safeguards_in_place
+        why:
+          en: The law requires security measures that match how sensitive the information is.
+          fr: La loi exige des mesures de sécurité proportionnelles à la sensibilité des renseignements.
+    explain:
+      en: Personal information must be protected by security appropriate to its sensitivity. This includes what is sent to an AI vendor.
+      fr: Les renseignements personnels doivent être protégés par des mesures de sécurité adaptées à leur sensibilité, y compris ce qui est transmis à un fournisseur d'IA.
+    fix:
+      en: Limit who can access the data, encrypt it, and check what your AI vendor stores and for how long.
+      fr: Limiter l'accès aux données, les chiffrer, et vérifier ce que le fournisseur d'IA conserve et pendant combien de temps.
+
+  - id: PIPEDA-OPENNESS
+    title:
+      en: Publish a clear privacy policy that covers the AI tool
+      fr: Publier une politique de confidentialité claire qui couvre l'outil d'IA
+    binding: law
+    source:
+      name: PIPEDA, Schedule 1, Principle 8 (Openness)
+      citation: PIPEDA Sch. 1, cl. 4.8
+      url: https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/
+      in_force: 2004-01-01
+    verification:
+      level: official
+      note: Principle wording read on the Privacy Commissioner's site (Nov 12, 2026).
+    applies_if: *pipeda_scope
+    applies_if_any: *pipeda_any
+    requirement:
+      privacy_policy_public: true
+    follow_up:
+      - fact: privacy_policy_public
+        why:
+          en: The law requires information about privacy practices to be public and easy to find.
+          fr: La loi exige que l'information sur les pratiques de confidentialité soit publique et facile à trouver.
+    explain:
+      en: A business must make detailed information about its personal information policies and practices publicly and readily available.
+      fr: Une entreprise doit rendre facilement accessible au public une information précise sur ses politiques et pratiques de gestion des renseignements personnels.
+    fix:
+      en: Update the privacy policy to say that an AI tool processes personal information, what it uses, and who to contact.
+      fr: Mettre à jour la politique de confidentialité pour indiquer qu'un outil d'IA traite des renseignements personnels, lesquels, et qui contacter.
+
+  - id: QC-12.1-INFORM
+    title:
+      en: Tell the person when a decision about them is made only by automated processing (Quebec)
+      fr: Informer la personne lorsqu'une décision la concernant est fondée exclusivement sur un traitement automatisé (Québec)
+    binding: law
+    source:
+      name: Act respecting the protection of personal information in the private sector (Quebec), as amended by Law 25
+      citation: CQLR c. P-39.1, s. 12.1
+      url: https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1
+      in_force: 2023-09-22
+    verification:
+      level: secondary
+      note: Based on several law firm summaries and a quoted extract of s. 12.1 (Nov 12, 2026). The official LégisQuébec text could not be opened from this session. To confirm.
+    applies_if:
+      org_type: private_business
+      province: QC
+      uses_personal_info: true
+      decides_about_people: true
+      fully_automated: true
+    requirement:
+      informs_of_automated_decision: true
+    follow_up:
+      - fact: fully_automated
+        why:
+          en: Quebec's rule applies only when no person takes a real part in the decision.
+          fr: La règle québécoise s'applique seulement lorsqu'aucune personne ne participe réellement à la décision.
+      - fact: informs_of_automated_decision
+        why:
+          en: The person must be told no later than when they are told the decision.
+          fr: La personne doit en être informée au plus tard au moment où la décision lui est communiquée.
+    explain:
+      en: In Quebec, a business that uses personal information to make a decision based exclusively on automated processing must tell the person, at the latest when it tells them the decision. On request it must also say what information was used and the main reasons and factors.
+      fr: Au Québec, une entreprise qui utilise des renseignements personnels pour rendre une décision fondée exclusivement sur un traitement automatisé doit en informer la personne au plus tard au moment de lui communiquer la décision. Sur demande, elle doit aussi indiquer les renseignements utilisés ainsi que les raisons et principaux facteurs.
+    fix:
+      en: Add a clear line to the decision message, such as "This decision was made by an automated system", with how to ask for details.
+      fr: Ajouter une mention claire au message de décision, par exemple « Cette décision a été rendue par un système automatisé », avec la marche à suivre pour obtenir des précisions.
+
+  - id: QC-12.1-HUMAN-REVIEW
+    title:
+      en: Let the person present their observations to a staff member who can review the decision (Quebec)
+      fr: Permettre à la personne de présenter ses observations à un membre du personnel en mesure de réviser la décision (Québec)
+    binding: law
+    source:
+      name: Act respecting the protection of personal information in the private sector (Quebec), as amended by Law 25
+      citation: CQLR c. P-39.1, s. 12.1
+      url: https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1
+      in_force: 2023-09-22
+    verification:
+      level: secondary
+      note: Same sources as QC-12.1-INFORM. To confirm against the official text.
+    applies_if:
+      org_type: private_business
+      province: QC
+      uses_personal_info: true
+      decides_about_people: true
+      fully_automated: true
+    requirement:
+      human_review_available: true
+    follow_up:
+      - fact: human_review_available
+        why:
+          en: Quebec requires a chance to have a person at the business review the automated decision.
+          fr: Le Québec exige la possibilité de faire réviser la décision automatisée par une personne de l'entreprise.
+    explain:
+      en: The person must be given the opportunity to submit observations to a member of the business's staff who is in a position to review the decision.
+      fr: La personne doit avoir l'occasion de présenter ses observations à un membre du personnel de l'entreprise en mesure de réviser la décision.
+    fix:
+      en: Set up a contact point and train a staff member who has the authority to change the automated decision.
+      fr: Créer un point de contact et former un membre du personnel ayant le pouvoir de modifier la décision automatisée.
+
+  - id: OPC-GENAI-DISCLOSE
+    title:
+      en: Tell people when they are talking to a generative AI tool
+      fr: Informer les personnes lorsqu'elles interagissent avec un outil d'IA générative
+    binding: good_practice
+    source:
+      name: Privacy commissioners' principles for responsible, trustworthy and privacy-protective generative AI technologies (2023)
+      citation: Openness principle
+      url: https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/gd_principles_ai/
+      in_force: null
+    verification:
+      level: secondary
+      note: Written from prior knowledge of the 2023 principles. The page was not opened in this session. To confirm the wording and the link.
+    applies_if:
+      is_generative: true
+      talks_to_public: true
+    requirement:
+      discloses_ai_to_users: true
+    follow_up:
+      - fact: discloses_ai_to_users
+        why:
+          en: Privacy regulators recommend that people know when they are dealing with generative AI.
+          fr: Les autorités de protection de la vie privée recommandent que les personnes sachent qu'elles interagissent avec une IA générative.
+    explain:
+      en: Canadian privacy regulators recommend being open about the use of generative AI, including letting people know when they are interacting with it. This is guidance, not a legal duty by itself.
+      fr: Les autorités canadiennes de protection de la vie privée recommandent la transparence sur l'utilisation de l'IA générative, notamment en informant les personnes qu'elles interagissent avec elle. Il s'agit d'une orientation et non d'une obligation légale en soi.
+    fix:
+      en: Show a short notice at the start of the chat, such as "You are chatting with an AI assistant."
+      fr: Afficher un court avis au début de la conversation, par exemple « Vous discutez avec un assistant IA. »
+
+  - id: C36-ADM-EXPLANATION
+    title:
+      en: Be ready to explain automated decisions that significantly affect a person (proposed)
+      fr: Être prêt à expliquer les décisions automatisées ayant un effet important sur une personne (proposé)
+    binding: proposed
+    source:
+      name: Bill C-36, Protecting Privacy and Consumer Data Act (tabled June 15, 2026)
+      citation: Bill C-36, automated decision system provisions
+      url: https://www.parl.ca/legisinfo/en/bills
+      in_force: null
+    verification:
+      level: secondary
+      note: Based on law firm summaries of the bill as tabled (Nov 12, 2026). Not law. Wording may change in Parliament. Bill text and current stage to confirm on LEGISinfo.
+    applies_if:
+      org_type: private_business
+      uses_personal_info: true
+      decides_about_people: true
+    requirement:
+      explains_decisions_on_request: true
+    follow_up:
+      - fact: explains_decisions_on_request
+        why:
+          en: If the bill passes, people could ask for an explanation of automated decisions with a significant effect on them.
+          fr: Si le projet de loi est adopté, les personnes pourraient demander une explication des décisions automatisées ayant un effet important sur elles.
+    explain:
+      en: The bill would require businesses to publish a general account of how they use automated decision systems for significant decisions, and to explain a prediction, recommendation or decision when the person asks.
+      fr: Le projet de loi obligerait les entreprises à publier une description générale de leur utilisation de systèmes décisionnels automatisés pour les décisions importantes, et à expliquer une prédiction, une recommandation ou une décision à la demande de la personne.
+    fix:
+      en: Start documenting what the tool uses and the main factors behind its results, so you can explain them when asked.
+      fr: Commencer à documenter ce que l'outil utilise et les principaux facteurs de ses résultats, afin de pouvoir les expliquer sur demande.

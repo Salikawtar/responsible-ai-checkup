@@ -1,0 +1,210 @@
+# Rule pack: Federal government
+# For federal institutions that use an automated system to make or help make decisions about people.
+#
+# Source: Directive on Automated Decision-Making (Treasury Board), which sits under the
+# Policy on Service and Digital. A directive is not a statute, but it is mandatory for
+# the departments it covers, so these rules use binding: mandatory_policy.
+#
+# Several requirements depend on the impact level (1 to 4) from the Algorithmic Impact
+# Assessment. The app uses its own short ESTIMATE of that level (see rules/impact-level.yaml).
+
+pack: federal-government
+name:
+  en: Federal government
+  fr: Gouvernement fédéral
+summary:
+  en: Requirements for federal institutions that automate decisions about people.
+  fr: Exigences pour les institutions fédérales qui automatisent des décisions concernant des personnes.
+checked_on: 2026-11-12
+parent_policy:
+  name: Policy on Service and Digital (Treasury Board)
+  url: https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32603
+
+rules:
+  - id: DADM-AIA
+    title:
+      en: Complete and publish an Algorithmic Impact Assessment before launch
+      fr: Réaliser et publier une évaluation de l'incidence algorithmique avant la mise en production
+    binding: mandatory_policy
+    source: &dadm
+      name: Directive on Automated Decision-Making (Treasury Board of Canada)
+      citation: s. 6.1.1
+      url: https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592
+      in_force: 2019-04-01
+    verification: &dadm_check
+      level: secondary
+      note: >
+        Based on Treasury Board's published comparison of text changes to the Directive (Nov 2024)
+        and the federal Guide to Peer Review. The official Directive page could not be opened from
+        this session. Section numbers and level requirements to confirm against the current version.
+    applies_if: &federal_ads
+      org_type: federal_government
+      decides_about_people: true
+    requirement:
+      aia_completed: true
+    follow_up:
+      - fact: aia_completed
+        why:
+          en: The Directive requires the assessment to be completed and its results published before the system goes live.
+          fr: La Directive exige que l'évaluation soit réalisée et ses résultats publiés avant la mise en production.
+    explain:
+      en: Before an automated decision system goes into production, the department must complete an Algorithmic Impact Assessment and publish the final results on the Open Government Portal. The result sets the impact level, from 1 to 4.
+      fr: Avant la mise en production d'un système décisionnel automatisé, le ministère doit réaliser une évaluation de l'incidence algorithmique et en publier les résultats finaux sur le Portail du gouvernement ouvert. Le résultat fixe le niveau d'incidence, de 1 à 4.
+    fix:
+      en: Complete the official AIA questionnaire, get it approved, and publish the results on the Open Government Portal.
+      fr: Remplir le questionnaire officiel de l'EIA, le faire approuver et publier les résultats sur le Portail du gouvernement ouvert.
+
+  - id: DADM-BIAS-TESTING
+    title:
+      en: Test the data and model for bias before launch
+      fr: Vérifier les biais des données et du modèle avant la mise en production
+    binding: mandatory_policy
+    source:
+      <<: *dadm
+      citation: s. 6.3.1
+    verification: *dadm_check
+    applies_if: *federal_ads
+    requirement:
+      bias_tested: true
+    follow_up:
+      - fact: bias_tested
+        why:
+          en: The Directive requires testing for unintended bias before the system is used on real cases.
+          fr: La Directive exige de vérifier les biais involontaires avant d'utiliser le système sur des cas réels.
+    explain:
+      en: Before production, the data and the underlying model must be tested for accuracy, unintended bias and other factors that could unfairly affect outcomes.
+      fr: Avant la mise en production, les données et le modèle doivent être testés pour l'exactitude, les biais involontaires et les autres facteurs pouvant influencer injustement les résultats.
+    fix:
+      en: Run and document bias tests across relevant groups, and plan regular monitoring after launch.
+      fr: Réaliser et documenter des tests de biais pour les groupes concernés, et prévoir une surveillance régulière après le lancement.
+
+  - id: DADM-EXPLANATION
+    title:
+      en: Explain how and why the decision was made
+      fr: Expliquer comment et pourquoi la décision a été prise
+    binding: mandatory_policy
+    source:
+      <<: *dadm
+      citation: s. 6.2.3 and Appendix C
+    verification: *dadm_check
+    applies_if: *federal_ads
+    requirement:
+      explanation_provided: true
+    follow_up:
+      - fact: explanation_provided
+        why:
+          en: The Directive requires a meaningful explanation. How detailed it must be grows with the impact level.
+          fr: La Directive exige une explication valable, dont le niveau de détail augmente avec le niveau d'incidence.
+    explain:
+      en: Affected people must receive a meaningful explanation of how and why the decision was made. At the lowest level a general published explanation is enough. At higher levels, a person who is refused a benefit or service gets an individual explanation.
+      fr: Les personnes touchées doivent recevoir une explication valable de la manière dont la décision a été prise et des raisons. Au niveau le plus bas, une explication générale publiée suffit. Aux niveaux supérieurs, la personne à qui l'on refuse une prestation ou un service reçoit une explication individuelle.
+    fix:
+      en: Publish a plain-language description of how the system works, and prepare individual explanations for refusals.
+      fr: Publier une description en langage clair du fonctionnement du système et préparer des explications individuelles pour les refus.
+
+  - id: DADM-RECOURSE
+    title:
+      en: Tell people how they can challenge the decision
+      fr: Indiquer aux personnes comment contester la décision
+    binding: mandatory_policy
+    source:
+      <<: *dadm
+      citation: s. 6.4.1
+    verification: *dadm_check
+    applies_if: *federal_ads
+    requirement:
+      recourse_available: true
+    follow_up:
+      - fact: recourse_available
+        why:
+          en: The Directive requires recourse options that are timely, effective and easy to access.
+          fr: La Directive exige des recours rapides, efficaces et faciles d'accès.
+    explain:
+      en: Clients must be told about the recourse options available to challenge the decision, and those options must be timely, effective and easy to access.
+      fr: Les clients doivent être informés des recours offerts pour contester la décision, et ces recours doivent être rapides, efficaces et faciles d'accès.
+    fix:
+      en: Add a clear "how to ask for a review" section to every decision letter and service page.
+      fr: Ajouter une section claire « comment demander une révision » à chaque lettre de décision et page de service.
+
+  - id: DADM-NOTICE
+    title:
+      en: Give notice that an automated system makes or helps make the decision (level 2 and up)
+      fr: Aviser qu'un système automatisé prend la décision ou y contribue (niveau 2 et plus)
+    binding: mandatory_policy
+    source:
+      <<: *dadm
+      citation: s. 6.2.1 and Appendix C
+    verification: *dadm_check
+    applies_if:
+      org_type: federal_government
+      decides_about_people: true
+      impact_level: ">= 2"
+    requirement:
+      notice_given: true
+    follow_up:
+      - fact: notice_given
+        why:
+          en: From impact level 2, people must be told before the decision, in plain language, on every service channel.
+          fr: À partir du niveau 2, les personnes doivent être avisées avant la décision, en langage clair, dans tous les modes de prestation.
+    explain:
+      en: From impact level 2, plain-language notice must be given through all service channels in use (website, in person, mail, phone) that the decision is made or assisted by an automated system.
+      fr: À partir du niveau d'incidence 2, un avis en langage clair doit être donné dans tous les modes de prestation utilisés (site Web, en personne, courrier, téléphone) indiquant que la décision est prise ou appuyée par un système automatisé.
+    fix:
+      en: Add a prominent plain-language notice to the application form, the web page and letters.
+      fr: Ajouter un avis bien visible et en langage clair au formulaire de demande, à la page Web et aux lettres.
+
+  - id: DADM-PEER-REVIEW
+    title:
+      en: Have qualified experts review the system and publish the review (level 2 and up)
+      fr: Faire examiner le système par des experts qualifiés et publier l'examen (niveau 2 et plus)
+    binding: mandatory_policy
+    source:
+      <<: *dadm
+      citation: s. 6.3.6 and Appendix C
+    verification:
+      level: official
+      note: Peer review at impact levels 2 to 4 (at least one expert at levels 2 and 3, at least two at level 4) read in the federal Guide to Peer Review of Automated Decision Systems on canada.ca (Nov 12, 2026). Section number to confirm.
+    applies_if:
+      org_type: federal_government
+      decides_about_people: true
+      impact_level: ">= 2"
+    requirement:
+      peer_reviewed: true
+    follow_up:
+      - fact: peer_reviewed
+        why:
+          en: From impact level 2, an independent expert review must be published before launch.
+          fr: À partir du niveau 2, un examen par des experts indépendants doit être publié avant le lancement.
+    explain:
+      en: Projects at impact level 2, 3 or 4 must be reviewed by qualified experts, and the complete review or a plain-language summary must be published before the system goes into production.
+      fr: Les projets de niveau d'incidence 2, 3 ou 4 doivent être examinés par des experts qualifiés, et l'examen complet ou un résumé en langage clair doit être publié avant la mise en production.
+    fix:
+      en: Commission a review from experts who did not build the system, and publish the review or a summary.
+      fr: Demander un examen à des experts n'ayant pas participé à la conception du système, et publier l'examen ou un résumé.
+
+  - id: DADM-HUMAN-DECISION
+    title:
+      en: A person must make the final decision (level 3 and up)
+      fr: Une personne doit prendre la décision finale (niveau 3 et plus)
+    binding: mandatory_policy
+    source:
+      <<: *dadm
+      citation: s. 6.3.11 and Appendix C
+    verification: *dadm_check
+    applies_if:
+      org_type: federal_government
+      decides_about_people: true
+      impact_level: ">= 3"
+    requirement:
+      human_makes_final_decision: true
+    follow_up:
+      - fact: human_makes_final_decision
+        why:
+          en: At high impact levels the system can advise, but a person must decide.
+          fr: Aux niveaux d'incidence élevés, le système peut conseiller, mais une personne doit décider.
+    explain:
+      en: At impact levels 1 and 2 a system may decide without direct human involvement. At levels 3 and 4 there must be human intervention points and the final decision must be made by a person.
+      fr: Aux niveaux d'incidence 1 et 2, un système peut décider sans intervention humaine directe. Aux niveaux 3 et 4, des points d'intervention humaine sont requis et la décision finale doit être prise par une personne.
+    fix:
+      en: Change the process so the system gives a recommendation and a trained officer makes and records the final decision.
+      fr: Modifier le processus pour que le système formule une recommandation et qu'un agent formé prenne et consigne la décision finale.

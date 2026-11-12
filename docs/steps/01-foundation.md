@@ -1,6 +1,6 @@
 # Step 1: Foundation
 
-**Status:** Built, waiting for review · **Model:** Opus, medium
+**Status:** Done · **Model:** Opus, medium
 
 ## Goal
 Build the data the app runs on: the registry, the three demo systems, the audit log and EN/FR text.

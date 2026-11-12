@@ -1,0 +1,100 @@
+# The follow-up question for each fact, in both languages.
+# Rules say WHY they need a fact (their follow_up.why). This file says HOW we ask.
+# Every fact used by any rule must have a question here. A test checks this.
+
+sector:
+  en: What area does the tool work in (for example employment, retail, health, finance, public services)?
+  fr: Dans quel domaine l'outil est-il utilisé (par exemple emploi, commerce de détail, santé, finance, services publics) ?
+org_type:
+  en: Who runs the tool - a private business, the federal government, or a provincial public body?
+  fr: Qui exploite l'outil - une entreprise privée, le gouvernement fédéral ou un organisme public provincial ?
+province:
+  en: In which province or territory is the tool used?
+  fr: Dans quelle province ou quel territoire l'outil est-il utilisé ?
+employee_count:
+  en: How many employees does the organization have?
+  fr: Combien d'employés compte l'organisation ?
+federally_regulated:
+  en: Is the business federally regulated (for example a bank, airline, or telecom company)?
+  fr: L'entreprise est-elle de compétence fédérale (par exemple une banque, un transporteur aérien ou une entreprise de télécommunication) ?
+whose_info:
+  en: Whose personal information does the tool mainly use - customers, job applicants, employees, or the public?
+  fr: À qui appartiennent surtout les renseignements personnels utilisés - clients, candidats à un emploi, employés ou public ?
+decides_about_people:
+  en: Does the tool rank, approve, reject or otherwise decide things about people?
+  fr: L'outil classe-t-il, approuve-t-il, refuse-t-il ou décide-t-il autrement de choses concernant des personnes ?
+uses_personal_info:
+  en: Does the tool use information about identifiable people (names, résumés, account details)?
+  fr: L'outil utilise-t-il des renseignements sur des personnes identifiables (noms, CV, détails de compte) ?
+is_generative:
+  en: Does the tool write text or create images?
+  fr: L'outil rédige-t-il du texte ou crée-t-il des images ?
+talks_to_public:
+  en: Do members of the public chat or talk with the tool directly?
+  fr: Des membres du public discutent-ils directement avec l'outil ?
+fully_automated:
+  en: Is the decision made by the tool alone, with no person taking a real part before it is final?
+  fr: La décision est-elle prise par l'outil seul, sans qu'une personne y participe réellement avant qu'elle soit définitive ?
+affects_rights_or_money:
+  en: Can the tool's result affect a person's rights, job, money, or access to a service?
+  fr: Le résultat de l'outil peut-il toucher les droits, l'emploi, l'argent ou l'accès à un service d'une personne ?
+reversibility:
+  en: If the tool gets it wrong, how easy is it to undo the effect - easy, possible, hard, or irreversible?
+  fr: Si l'outil se trompe, est-il facile d'annuler l'effet - facile, possible, difficile ou irréversible ?
+data_sensitivity:
+  en: How sensitive is the information the tool uses - none (no personal information), personal, or sensitive (health, finances, biometrics)?
+  fr: Quelle est la sensibilité des renseignements utilisés - aucune (pas de renseignements personnels), personnelle ou sensible (santé, finances, biométrie) ?
+serves_vulnerable_people:
+  en: Are the people affected often in a vulnerable situation (for example low income, children, newcomers)?
+  fr: Les personnes touchées sont-elles souvent en situation de vulnérabilité (par exemple faible revenu, enfants, nouveaux arrivants) ?
+advertises_jobs_publicly:
+  en: Does the employer advertise job postings to the general public?
+  fr: L'employeur annonce-t-il ses offres d'emploi au grand public ?
+posting_discloses_ai:
+  en: Do the public job postings say that AI is used to screen, assess or select applicants?
+  fr: Les offres d'emploi publiques indiquent-elles que l'IA sert à présélectionner, évaluer ou choisir les candidats ?
+human_review_available:
+  en: Can a person ask a staff member to review the tool's result?
+  fr: Une personne peut-elle demander à un membre du personnel de réviser le résultat de l'outil ?
+privacy_officer_named:
+  en: Has someone been named as responsible for privacy?
+  fr: Une personne a-t-elle été désignée responsable de la vie privée ?
+consent_for_ai_use:
+  en: Are people told their information will be used by the AI tool, and do they agree?
+  fr: Les personnes sont-elles informées que leurs renseignements seront utilisés par l'outil d'IA, et y consentent-elles ?
+safeguards_in_place:
+  en: Is the personal information protected (limited access, encryption, checks on the AI vendor)?
+  fr: Les renseignements personnels sont-ils protégés (accès limité, chiffrement, vérification du fournisseur d'IA) ?
+privacy_policy_public:
+  en: Is there a public privacy policy that mentions the AI tool?
+  fr: Existe-t-il une politique de confidentialité publique qui mentionne l'outil d'IA ?
+informs_of_automated_decision:
+  en: Are people told when a decision about them was made only by an automated system?
+  fr: Les personnes sont-elles informées lorsqu'une décision les concernant a été prise uniquement par un système automatisé ?
+discloses_ai_to_users:
+  en: Are people told they are talking to an AI tool?
+  fr: Les personnes sont-elles informées qu'elles discutent avec un outil d'IA ?
+explains_decisions_on_request:
+  en: If a person asks, can you explain the main reasons behind the tool's result?
+  fr: Si une personne le demande, pouvez-vous expliquer les principales raisons du résultat de l'outil ?
+aia_completed:
+  en: Has the official Algorithmic Impact Assessment been completed and published?
+  fr: L'évaluation officielle de l'incidence algorithmique a-t-elle été réalisée et publiée ?
+notice_given:
+  en: Are people told, before the decision, that an automated system is involved?
+  fr: Les personnes sont-elles avisées, avant la décision, qu'un système automatisé intervient ?
+explanation_provided:
+  en: Do people receive an explanation of how and why the decision was made?
+  fr: Les personnes reçoivent-elles une explication de la manière dont la décision a été prise et des raisons ?
+bias_tested:
+  en: Were the data and the model tested for bias before launch?
+  fr: Les données et le modèle ont-ils été testés pour détecter les biais avant le lancement ?
+peer_reviewed:
+  en: Has an independent expert reviewed the system, with the review published?
+  fr: Un expert indépendant a-t-il examiné le système, et l'examen a-t-il été publié ?
+human_makes_final_decision:
+  en: Does a person make the final decision?
+  fr: Une personne prend-elle la décision finale ?
+recourse_available:
+  en: Are people told how they can challenge the decision?
+  fr: Les personnes sont-elles informées de la façon de contester la décision ?

@@ -4,10 +4,10 @@ Demo target: end of November 2026 (AI Ladies Lounge Build Lab).
 
 | # | Step | Status | Model to use |
 |---|---|---|---|
-| 0 | [Setup](steps/00-setup.md) | In progress | Opus, medium |
-| 1 | [Foundation](steps/01-foundation.md) | Built, waiting for review | Opus, medium |
-| 2 | [Rule packs](steps/02-rule-packs.md) | Not started | Fable, or high effort |
-| 3 | [Intake and follow-up questions](steps/03-intake-followups.md) | Not started | Opus, medium |
+| 0 | [Setup](steps/00-setup.md) | Done | Opus, medium |
+| 1 | [Foundation](steps/01-foundation.md) | Done | Opus, medium |
+| 2 | [Rule packs](steps/02-rule-packs.md) | Built, waiting for legal review | Fable, medium |
+| 3 | [Intake and follow-up questions](steps/03-intake-followups.md) | Next | Opus, medium |
 | 4 | [Checker](steps/04-checker.md) | Not started | Opus, medium |
 | 5 | [Report card](steps/05-report-card.md) | Not started | Opus, medium |
 | 6 | [Reviewer and audit log](steps/06-reviewer.md) | Not started | Opus, medium |

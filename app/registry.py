@@ -13,18 +13,60 @@ DEMO_FILE = ROOT / "data" / "demo_systems.json"
 REGISTRY_FILE = ROOT / "data" / "registry.json"
 
 # Every fact a system card can hold, and what kind of value it takes.
-# The rules in step 2 will only use facts listed here.
-FIELDS = {
-    "sector": str,                  # employment, retail, public_services...
-    "org_type": str,                # private_business, federal_government, provincial_public
-    "province": str,                # ON, QC... (None for federal)
-    "employee_count": int,
-    "decides_about_people": bool,   # does it rank, approve or reject people?
-    "uses_personal_info": bool,
-    "is_generative": bool,          # does it write text or images?
-    "talks_to_public": bool,        # do members of the public chat with it?
-    "posting_discloses_ai": bool,   # do job postings say AI is used?
-    "human_review_available": bool, # can a person review the AI's result?
+# Rules may only use facts listed here. Facts are grouped so the screen stays readable.
+GROUPS = {
+    # What the tool is and who runs it
+    "about": {
+        "sector": str,                  # employment, retail, public_services...
+        "org_type": str,                # private_business, federal_government, provincial_public
+        "province": str,                # ON, QC... (None for federal)
+        "employee_count": int,
+        "federally_regulated": bool,    # bank, airline, telecom...
+        "whose_info": str,              # customers, job_applicants, employees, public
+        "decides_about_people": bool,   # does it rank, approve or reject people?
+        "uses_personal_info": bool,
+        "is_generative": bool,          # does it write text or images?
+        "talks_to_public": bool,        # do members of the public chat with it?
+        "fully_automated": bool,        # no person takes a real part in the decision
+        "advertises_jobs_publicly": bool,
+    },
+    # How much is at stake (used to estimate the impact level)
+    "impact": {
+        "affects_rights_or_money": bool,
+        "reversibility": str,           # easy, possible, hard, irreversible
+        "data_sensitivity": str,        # none, personal, sensitive
+        "serves_vulnerable_people": bool,
+    },
+    # What the organization already has in place
+    "in_place": {
+        "posting_discloses_ai": bool,
+        "human_review_available": bool,
+        "privacy_officer_named": bool,
+        "consent_for_ai_use": bool,
+        "safeguards_in_place": bool,
+        "privacy_policy_public": bool,
+        "informs_of_automated_decision": bool,
+        "discloses_ai_to_users": bool,
+        "explains_decisions_on_request": bool,
+        "aia_completed": bool,
+        "notice_given": bool,
+        "explanation_provided": bool,
+        "bias_tested": bool,
+        "peer_reviewed": bool,
+        "human_makes_final_decision": bool,
+        "recourse_available": bool,
+    },
+}
+
+# One flat list of all facts, built from the groups above.
+FIELDS = {name: kind for group in GROUPS.values() for name, kind in group.items()}
+
+# Text facts that only accept a fixed list of answers.
+CHOICES = {
+    "org_type": ["private_business", "federal_government", "provincial_public"],
+    "whose_info": ["customers", "job_applicants", "employees", "public"],
+    "reversibility": ["easy", "possible", "hard", "irreversible"],
+    "data_sensitivity": ["none", "personal", "sensitive"],
 }
 
 
@@ -64,6 +106,8 @@ def check_value(field, value):
         raise ValueError(f"{field} must be a number")
     if not isinstance(value, expected):
         raise ValueError(f"{field} must be {expected.__name__}")
+    if field in CHOICES and value not in CHOICES[field]:
+        raise ValueError(f"{field} must be one of: {', '.join(CHOICES[field])}")
 
 
 def update_fact(systems, system_id, field, value):

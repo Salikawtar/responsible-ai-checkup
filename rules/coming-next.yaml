@@ -1,0 +1,28 @@
+# Packs not built yet. The report's coverage note uses this list to say what was NOT checked
+# (decision D15), so nobody gets a false "all clear".
+
+coming_next:
+  - id: privacy-act
+    name: {en: "Privacy Act (federal government)", fr: "Loi sur la protection des renseignements personnels (gouvernement fédéral)"}
+    relevant_if: {org_type: federal_government}
+  - id: bc-ab-privacy
+    name: {en: "British Columbia and Alberta private-sector privacy laws", fr: "Lois sur la protection des renseignements personnels du secteur privé (Colombie-Britannique et Alberta)"}
+    relevant_if: {province: {in: [BC, AB]}}
+  - id: provincial-public-sector
+    name: {en: "Provincial public-sector AI rules (for example Ontario Bill 194)", fr: "Règles provinciales sur l'IA dans le secteur public (par exemple le projet de loi 194 de l'Ontario)"}
+    relevant_if: {org_type: provincial_public}
+  - id: health-privacy
+    name: {en: "Health information privacy laws", fr: "Lois sur la protection des renseignements sur la santé"}
+    relevant_if: {sector: health}
+  - id: financial-sector
+    name: {en: "Financial sector guidance (for example OSFI model risk)", fr: "Lignes directrices du secteur financier (par exemple le risque de modélisation du BSIF)"}
+    relevant_if: {sector: finance}
+  - id: marketing-claims
+    name: {en: "Advertising claims about AI (Competition Act)", fr: "Publicité sur l'IA (Loi sur la concurrence)"}
+    relevant_if: {}
+  - id: genai-code
+    name: {en: "Voluntary Code of Conduct on generative AI", fr: "Code de conduite volontaire sur l'IA générative"}
+    relevant_if: {is_generative: true}
+  - id: online-safety
+    name: {en: "Bill C-34 (online safety, chatbots), proposed", fr: "Projet de loi C-34 (sécurité en ligne, agents conversationnels), proposé"}
+    relevant_if: {talks_to_public: true}

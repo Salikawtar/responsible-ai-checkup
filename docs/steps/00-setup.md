@@ -1,6 +1,6 @@
 # Step 0: Setup
 
-**Status:** In progress · **Model:** Opus, medium
+**Status:** Done · **Model:** Opus, medium
 
 ## Goal
 Create the project folder, the GitHub repository, and a starter app that runs.
@@ -14,9 +14,9 @@ Every later step needs a home. A clean structure from the start makes the repo e
 - [x] Add a starter screen (`app/main.py`) and one test
 - [x] Create the private GitHub repo and push the first commit
 - [x] Add the `docs/` learning guide
-- [ ] Create a virtual environment and install requirements
-- [ ] Run the starter app with `streamlit run app/main.py`
-- [ ] Run the test with `pytest`
+- [x] Create a virtual environment and install requirements
+- [x] Run the starter app with `streamlit run app/main.py`
+- [x] Run the test with `pytest`
 
 ## What you learn
 - **Repository**: the project's online home, with full history of every change.

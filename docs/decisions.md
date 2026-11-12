@@ -63,3 +63,21 @@ Each entry says what we decided and why. Newest at the bottom.
 ## D15. Coverage note on every report (Nov 12, 2026)
 - Each report says what was checked and what was not, for example "Checked: privacy, Ontario hiring. Not checked: health rules."
 - Why: a business we have no pack for gets an honest "not checked", never a false "all clear".
+
+## D16. A fourth binding label: mandatory policy (Nov 12, 2026)
+- The Directive on Automated Decision-Making is not a statute, but federal departments must follow it. Calling it "law" would be inaccurate, and "good practice" would be too weak.
+- So rules have four labels: law, mandatory_policy, good_practice, proposed. Only the first two can be "not met".
+
+## D17. Every rule says how well it was checked (Nov 12, 2026)
+- Each rule has `verification.level`: official (read on a government or regulator page) or secondary (from summaries, to confirm).
+- Why: some official pages could not be opened while building. Showing this is more honest than pretending everything was verified. Kawtar's review turns secondary into official.
+
+## D18. Question wording lives in one file (Nov 12, 2026)
+- `rules/questions.yaml` holds one question per fact. Each rule only says why it needs the fact.
+- Why: several rules need the same fact, and the user should be asked once, with the same words.
+- This refines D5, which put the question text inside each rule.
+
+## D19. PIPEDA scope is modelled simply (Nov 12, 2026)
+- PIPEDA rules apply when a private business handles customer or public information, or is federally regulated, outside QC, BC and AB.
+- Consequence: PIPEDA is "not applicable" to HireFast's job applicants (provincially regulated employer in Ontario).
+- Honest limit: real scope questions (cross-border flows, exemption orders) are more detailed than this.
