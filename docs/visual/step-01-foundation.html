@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 1 Foundation Explained</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: same guided notebook as the project explainer. Left rail, one card per question. */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#14212b; --muted:#56656f; --line:#d7dee3;
+  --accent:#0b6e73; --accent-soft:#dff1f0;
+  --data:#eceae4; --data-ink:#44423d; --code:#ecebfb; --code-ink:#3c3489; --screen:#dff1ec; --screen-ink:#085041;
+  --code-bg:#0f1b22; --code-fg:#d8e6ea;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e161b; --surface:#16222a; --ink:#e6eef2; --muted:#9db0ba; --line:#2a3a44;
+    --accent:#4cc3c4; --accent-soft:#16383b;
+    --data:#2a2a27; --data-ink:#d3d1c7; --code:#26215c; --code-ink:#cecbf6; --screen:#0b3a30; --screen-ink:#9fe1cb;
+    --code-bg:#0a1115; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e161b; --surface:#16222a; --ink:#e6eef2; --muted:#9db0ba; --line:#2a3a44;
+  --accent:#4cc3c4; --accent-soft:#16383b;
+  --data:#2a2a27; --data-ink:#d3d1c7; --code:#26215c; --code-ink:#cecbf6; --screen:#0b3a30; --screen-ink:#9fe1cb;
+  --code-bg:#0a1115; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 60px;display:grid;grid-template-columns:210px 1fr;gap:30px}
+@media (max-width:820px){.wrap{grid-template-columns:1fr} nav{position:static!important}}
+nav{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;gap:4px}
+nav .brand{font-family:var(--display);font-weight:800;font-size:19px;line-height:1.15;margin-bottom:12px}
+nav .brand small{display:block;font-family:var(--body);font-weight:500;font-size:13px;color:var(--muted);margin-top:4px}
+nav a{display:flex;gap:10px;text-decoration:none;color:var(--muted);padding:7px 10px;border-radius:8px;font-size:15px}
+nav a span{font-family:var(--mono);font-size:12px;color:var(--accent)}
+nav a:hover{background:var(--accent-soft);color:var(--ink)}
+main{display:flex;flex-direction:column;gap:26px;min-width:0}
+section{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1}
+h2{font-size:25px;font-weight:800;margin-bottom:6px}
+h3{font-size:17px;font-weight:600}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+p{max-width:68ch;margin:8px 0}
+.muted{color:var(--muted)}
+.hero{background:linear-gradient(135deg,var(--accent-soft),var(--surface) 70%)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media (max-width:640px){.three{grid-template-columns:1fr}}
+.three div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.three b{display:block;font-family:var(--mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.note{border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:15px}
+/* parts */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+@media (max-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{font:inherit;text-align:left;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--ink)}
+.card .n{font-family:var(--mono);font-size:13px}
+.card .s{font-size:13px;color:var(--muted)}
+.card .tag{display:inline-block;font-size:11px;font-family:var(--mono);padding:1px 7px;border-radius:6px;margin-top:6px}
+.t-data{background:var(--data);color:var(--data-ink)} .t-code{background:var(--code);color:var(--code-ink)} .t-screen{background:var(--screen);color:var(--screen-ink)}
+.card:hover{border-color:var(--accent)} .card.on{border-color:var(--accent);background:var(--accent-soft)}
+.card:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.item{border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item summary{cursor:pointer;padding:9px 0;display:flex;gap:10px;align-items:baseline;list-style:none}
+.item summary::-webkit-details-marker{display:none}
+.item summary code{font-family:var(--mono);font-size:14px;color:var(--accent)}
+.item summary .k{font-size:12px;color:var(--muted)}
+.item summary::after{content:"+";margin-left:auto;color:var(--muted)}
+.item[open] summary::after{content:"–"}
+.item .d{padding:0 0 12px}
+pre{background:var(--code-bg);color:var(--code-fg);font-family:var(--mono);font-size:13px;line-height:1.5;padding:12px 14px;border-radius:10px;overflow-x:auto;margin:8px 0 0;white-space:pre}
+code{font-family:var(--mono);font-size:.92em}
+/* table */
+.tablewrap{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td code{color:var(--accent)}
+.unk{font-family:var(--mono);font-size:12px;padding:1px 7px;border-radius:6px;background:#efeafd;color:#5b4fbf}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .unk{background:#2b2560;color:#cecbf6}}
+:root[data-theme="dark"] .unk{background:#2b2560;color:#cecbf6}
+/* map */
+.map{overflow-x:auto;margin-top:12px}
+.map svg{min-width:620px;width:100%;height:auto;display:block}
+.map text{font-family:var(--body)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.l-data::before{background:var(--data)} .l-code::before{background:var(--code)} .l-screen::before{background:var(--screen)}
+.readmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px}
+.readmap div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:14px}
+/* stepper */
+.dots{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.dots button{font:inherit;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.dots button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.stage{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);min-height:190px}
+.stage .who{font-family:var(--mono);font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.nav2{display:flex;justify-content:space-between;margin-top:12px}
+.btn{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.compare div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.compare b{display:block;margin-bottom:4px}
+footer{font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Sections">
+  <div class="brand">Step 1: Foundation<small>Responsible AI Check-up</small></div>
+  <a href="#idea"><span>01</span>The main idea</a>
+  <a href="#parts"><span>02</span>The six parts</a>
+  <a href="#facts"><span>03</span>The 10 facts</a>
+  <a href="#map"><span>04</span>How the parts connect</a>
+  <a href="#change"><span>05</span>Changing a fact</a>
+  <a href="#confuse"><span>06</span>Easy to confuse</a>
+</nav>
+<main>
+
+<section id="idea" class="hero">
+  <div class="eyebrow">01 · The main idea</div>
+  <h1>Getting the nurse's office ready before any check-up</h1>
+  <p>Step 1 doesn't check any rules yet. It builds the place where information about AI tools is kept, a record of every change, and the words on screen in two languages. Everything in later steps sits on top of this.</p>
+  <div class="three">
+    <div><b>Before</b>An empty folder. Nowhere to describe an AI tool, nowhere to record decisions.</div>
+    <div><b>Now</b>Three practice AI tools, each with 10 facts, a diary of changes, and an English/French screen.</div>
+    <div><b>Result</b>In step 2 we write the rules, and they have facts to check against.</div>
+  </div>
+  <p class="note"><b>Two words you will see.</b> A <b>file</b> is one document in the project, like a Word file. A <b>function</b> is a small named job inside a code file, like a recipe card: give it what it needs, it does one thing and hands back a result. Function names end with <code>()</code>.</p>
+</section>
+
+<section id="parts">
+  <div class="eyebrow">02 · The six parts</div>
+  <h2>Click a part to see what's inside it</h2>
+  <p class="muted">Then click any line to open a plain explanation and the real code.</p>
+  <div class="cards" id="cards"></div>
+  <div class="panel">
+    <h3 id="ptitle"></h3>
+    <p id="prole" class="muted" style="margin:4px 0 8px"></p>
+    <div id="items"></div>
+  </div>
+</section>
+
+<section id="facts">
+  <div class="eyebrow">03 · The 10 facts</div>
+  <h2>What we write on each AI tool's card</h2>
+  <p>These facts didn't come from an official list. We chose them by working backwards from the rules: <b>what does each rule need to know to decide if it applies, and if it's met?</b></p>
+  <p>Each fact can be <b>yes</b>, <b>no</b>, a value, or <span class="unk">? unknown</span>. Unknown is never treated as no: if we don't know, we ask.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Fact</th><th>In plain words</th><th>Kind of answer</th><th>HireFast</th><th>Why a rule needs it</th></tr></thead>
+    <tbody>
+      <tr><td><code>sector</code></td><td>What area it works in</td><td>a word</td><td>employment</td><td>Ontario hiring rules only cover jobs</td></tr>
+      <tr><td><code>org_type</code></td><td>Who owns it</td><td>a word</td><td>private business</td><td>The federal directive only covers federal government</td></tr>
+      <tr><td><code>province</code></td><td>Where it is used</td><td>a province code</td><td>ON</td><td>Ontario and Quebec have their own rules</td></tr>
+      <tr><td><code>employee_count</code></td><td>How many people work there</td><td>a number</td><td><span class="unk">? unknown</span></td><td>Ontario's job posting rule starts at 25 employees</td></tr>
+      <tr><td><code>decides_about_people</code></td><td>Does it rank, approve or reject people?</td><td>yes / no</td><td>yes</td><td>Rules on automated decisions</td></tr>
+      <tr><td><code>uses_personal_info</code></td><td>Does it use names, résumés, health info...?</td><td>yes / no</td><td>yes</td><td>Privacy laws</td></tr>
+      <tr><td><code>is_generative</code></td><td>Does it write text or make images?</td><td>yes / no</td><td>no</td><td>Generative AI code of conduct</td></tr>
+      <tr><td><code>talks_to_public</code></td><td>Do members of the public chat with it?</td><td>yes / no</td><td>no</td><td>People should know they are talking to AI</td></tr>
+      <tr><td><code>posting_discloses_ai</code></td><td>Do job ads say AI is used?</td><td>yes / no</td><td><span class="unk">? unknown</span></td><td>Ontario job posting rule (since Jan 1, 2026)</td></tr>
+      <tr><td><code>human_review_available</code></td><td>Can a person check the AI's result?</td><td>yes / no</td><td><span class="unk">? unknown</span></td><td>The right to ask a human to review a decision</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note"><b>Honest limit.</b> This list is a first draft. When we write the real rules in step 2, some may need a fact we don't have yet, for example "does a person always confirm the decision?" Adding one is easy: one line of code, one label in each language, and the tests will tell us if we forgot something.</p>
+</section>
+
+<section id="map">
+  <div class="eyebrow">04 · How the parts connect</div>
+  <h2>Who talks to whom</h2>
+  <div class="map">
+  <svg viewBox="0 0 680 430" role="img" aria-labelledby="mapt">
+    <title id="mapt">Data files feed three code files, which the screen uses. Tests check the code files.</title>
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+    <g font-size="14">
+      <rect x="40" y="30" width="136" height="56" rx="8" fill="var(--data)"/><text x="108" y="53" text-anchor="middle" fill="var(--data-ink)" font-weight="600">demo_systems</text><text x="108" y="72" text-anchor="middle" fill="var(--data-ink)" font-size="12">clean starting copy</text>
+      <rect x="194" y="30" width="136" height="56" rx="8" fill="var(--data)"/><text x="262" y="53" text-anchor="middle" fill="var(--data-ink)" font-weight="600">registry.json</text><text x="262" y="72" text-anchor="middle" fill="var(--data-ink)" font-size="12">working copy</text>
+      <rect x="348" y="30" width="136" height="56" rx="8" fill="var(--data)"/><text x="416" y="53" text-anchor="middle" fill="var(--data-ink)" font-weight="600">locales</text><text x="416" y="72" text-anchor="middle" fill="var(--data-ink)" font-size="12">EN and FR words</text>
+      <rect x="502" y="30" width="136" height="56" rx="8" fill="var(--data)"/><text x="570" y="53" text-anchor="middle" fill="var(--data-ink)" font-weight="600">audit_log</text><text x="570" y="72" text-anchor="middle" fill="var(--data-ink)" font-size="12">the diary</text>
+
+      <line x1="108" y1="86" x2="108" y2="138" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#ar)"/>
+      <line x1="262" y1="90" x2="262" y2="138" stroke="var(--muted)" stroke-width="1.3" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <line x1="416" y1="86" x2="416" y2="138" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#ar)"/>
+      <line x1="570" y1="90" x2="570" y2="138" stroke="var(--muted)" stroke-width="1.3" marker-start="url(#ar)" marker-end="url(#ar)"/>
+
+      <rect x="60" y="142" width="250" height="56" rx="8" fill="var(--code)"/><text x="185" y="165" text-anchor="middle" fill="var(--code-ink)" font-weight="600">registry.py</text><text x="185" y="184" text-anchor="middle" fill="var(--code-ink)" font-size="12">reads, checks and changes facts</text>
+      <rect x="348" y="142" width="136" height="56" rx="8" fill="var(--code)"/><text x="416" y="165" text-anchor="middle" fill="var(--code-ink)" font-weight="600">i18n.py</text><text x="416" y="184" text-anchor="middle" fill="var(--code-ink)" font-size="12">finds the right word</text>
+      <rect x="502" y="142" width="136" height="56" rx="8" fill="var(--code)"/><text x="570" y="165" text-anchor="middle" fill="var(--code-ink)" font-weight="600">audit.py</text><text x="570" y="184" text-anchor="middle" fill="var(--code-ink)" font-size="12">adds and reads lines</text>
+
+      <line x1="250" y1="252" x2="250" y2="202" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#ar)"/>
+      <line x1="416" y1="252" x2="416" y2="202" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#ar)"/>
+      <path d="M482 282 L570 282 L570 202" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#ar)"/>
+      <line x1="110" y1="254" x2="110" y2="200" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 4"/>
+
+      <rect x="40" y="254" width="140" height="56" rx="8" fill="none" stroke="var(--muted)" stroke-dasharray="5 4"/><text x="110" y="277" text-anchor="middle" fill="var(--ink)" font-weight="600">tests</text><text x="110" y="296" text-anchor="middle" fill="var(--muted)" font-size="12">16 quizzes</text>
+      <rect x="210" y="254" width="270" height="56" rx="8" fill="var(--screen)"/><text x="345" y="277" text-anchor="middle" fill="var(--screen-ink)" font-weight="600">main.py</text><text x="345" y="296" text-anchor="middle" fill="var(--screen-ink)" font-size="12">the screen, uses all three</text>
+
+      <line x1="345" y1="310" x2="345" y2="352" stroke="var(--muted)" stroke-width="1.3" marker-start="url(#ar)" marker-end="url(#ar)"/>
+      <rect x="255" y="356" width="180" height="44" rx="8" fill="var(--screen)"/><text x="345" y="383" text-anchor="middle" fill="var(--screen-ink)" font-weight="600">You, in the browser</text>
+    </g>
+  </svg>
+  </div>
+  <div class="legend"><span class="l-data">Information stored in files</span><span class="l-code">Code that does the work</span><span class="l-screen">What you see and use</span></div>
+  <div class="readmap">
+    <div><b>One arrow head: read only.</b> The clean copy is copied once at the start and never changed. The word files are only read.</div>
+    <div><b>Two arrow heads: read and write.</b> Changes to a fact are saved in the working copy. New lines are added to the diary.</div>
+    <div><b>The screen holds no rules.</b> It only asks the three code files to do things. Later, the rule checker plugs into the same files.</div>
+    <div><b>Tests check the code directly,</b> without opening the screen. That's why all 16 run in under a second.</div>
+  </div>
+</section>
+
+<section id="change">
+  <div class="eyebrow">05 · Changing a fact</div>
+  <h2>What happens when you change HireFast's number of employees to 300</h2>
+  <div class="dots" id="dots"></div>
+  <div class="stage" id="stage" aria-live="polite"></div>
+  <div class="nav2"><button class="btn" id="prev">← Back</button><button class="btn primary" id="next">Next step →</button></div>
+</section>
+
+<section id="confuse">
+  <div class="eyebrow">06 · Easy to confuse</div>
+  <h2>Pairs that look alike but are different</h2>
+  <div class="compare">
+    <div><b>Clean copy vs working copy</b><code>demo_systems.json</code> is the starting version, saved on GitHub and never changed. <code>registry.json</code> is the copy the app edits. Delete the working copy and the app starts fresh from the clean one.</div>
+    <div><b>Unknown vs no</b>"Unknown" means we haven't been told. "No" means we know the answer is no. Mixing them up would blame people for things we never checked.</div>
+    <div><b>Registry vs audit log</b>The registry says what a tool is right now. The audit log says who changed what, and when. One is a photo, the other is a diary.</div>
+    <div><b>Code file vs data file</b>Code files (<code>.py</code>) are instructions. Data files (<code>.json</code>) are information. You can fix a French word in a data file without touching any code.</div>
+  </div>
+</section>
+
+<footer>Responsible AI Check-up · Step 1 explained · Nov 12, 2026</footer>
+</main>
+</div>
+
+<script>
+const PARTS=[
+ {id:"demo",n:"demo_systems.json",s:"three practice AI tools",tag:"data",t:"data/demo_systems.json",r:"The clean starting copy of three made-up AI tools. Made up so we can practise and demo without exposing a real company.",it:[
+  ["HireFast","practice tool","A tool that ranks job applicants. Three facts are unknown on purpose, so the app has something to ask about later.",'"name": "HireFast",\n"employee_count": null,\n"decides_about_people": true'],
+  ["AskMaple","practice tool","A store chatbot. It writes text and talks to the public, but it doesn't make decisions about people.",'"is_generative": true,\n"talks_to_public": true,\n"decides_about_people": false'],
+  ["BenefitCheck","practice tool","A federal government tool that sorts benefit applications. Province is left empty because federal rules apply everywhere in Canada.",'"org_type": "federal_government",\n"province": null'],
+  ["description","in two languages","Each tool has a short description in English and French so the screen can switch language.",'"description": {\n  "en": "Reads résumés and ranks...",\n  "fr": "Lit les CV et classe..."\n}']]},
+ {id:"reg",n:"registry.py",s:"the box of file cards",tag:"code",t:"app/registry.py",r:"The code that reads the cards, checks new answers and saves changes.",it:[
+  ["FIELDS","the list of facts","The 10 facts a card can hold, and the kind of answer each one takes. Rules in step 2 can only use facts from this list.",'FIELDS = {\n    "employee_count": int,          # a number\n    "decides_about_people": bool,   # yes or no\n    "province": str,                # a word\n    ...\n}'],
+  ["load_registry()","open the box","Opens the working copy of the cards. The very first time, it doesn't exist yet, so it copies the clean demo first.",'if not path.exists():\n    save_registry(load_demo_systems(), path)'],
+  ["save_registry()","close the box","Writes the cards back to the file after a change, so nothing is lost when you close the app.","save_registry(systems)"],
+  ["get_system()","find one card","Finds one tool's card by its short name.",'get_system(systems, "hirefast")'],
+  ["check_value()","the bouncer","Refuses an answer of the wrong kind. For example, \"lots\" is refused as a number of employees. \"Unknown\" is always allowed.",'check_value("employee_count", "lots")\n# refused: must be a number'],
+  ["update_fact()","change one answer","Changes one fact on one card and hands back the old answer, so the diary can record before and after.",'old = update_fact(systems, "hirefast",\n                  "employee_count", 300)\n# old was: unknown'],
+  ["unknown_facts()","what we still don't know","Lists the facts still marked unknown. In step 3 this list becomes the follow-up questions.",'unknown_facts(hirefast)\n# employee_count, posting_discloses_ai,\n# human_review_available']]},
+ {id:"aud",n:"audit.py",s:"the diary written in pen",tag:"code",t:"app/audit.py",r:"Writes one line for every action. Lines can be added, never changed or erased.",it:[
+  ["log_action()","write a new line","Adds one line at the end of the diary: when, who, what, which tool, and the details.",'log_action("Kawtar", "update_fact", "hirefast",\n           {"field": "employee_count",\n            "old": None, "new": 300})'],
+  ["read_log()","read the diary","Reads every line, oldest first. The screen shows the newest first.","entries = read_log()"],
+  ["audit_log.jsonl","where it is kept","A text file with one record per line. It stays on your laptop and is not uploaded to GitHub.",'{"when": "2026-11-12T20:15:00+00:00", "who": "Kawtar",\n "action": "update_fact", "system": "hirefast", ...}'],
+  ["no erase button","on purpose","There is no way in the code to change or delete a line. A test fails if someone ever adds one.","# test_audit.py fails if any name contains:\n# edit, delete, remove, update, clear"]]},
+ {id:"i18n",n:"i18n.py + locales",s:"the bilingual signs",tag:"code",t:"app/i18n.py and app/locales/",r:"Every word on screen is looked up by a short label. The actual words live in two files, one per language.",it:[
+  ["t(key, lang)","find the right word","Give it a label and a language, it gives back the word. If a label is missing, it shows the label itself so we notice.",'t("title", "fr")\n# "Bilan d\'IA responsable"'],
+  ["en.json and fr.json","the word lists","Same labels in both files, different words. A translator can fix French without opening any code.",'en: "field_employee_count": "Number of employees"\nfr: "field_employee_count": "Nombre d\'employés"'],
+  ["LANGUAGES","which languages","The app knows two languages: English and French.",'LANGUAGES = ["en", "fr"]']]},
+ {id:"main",n:"main.py",s:"the screen",tag:"screen",t:"app/main.py",r:"What you see in the browser. It holds no rules and no data: it only asks the other files to do things.",it:[
+  ["language switch","left side","EN or FR. Every word changes because every word goes through t().",'lang = st.sidebar.radio("Language / Langue", ...)'],
+  ["AI systems tab","first tab","Pick a tool, read its description, see how many facts are unknown, and see all 10 facts.",'st.metric("Facts we don\'t know yet", len(missing))'],
+  ["change a fact","form","Pick a fact, type the new answer, type your name, save. Name is required so the diary knows who did it.","update_fact(...)\nsave_registry(...)\nlog_action(...)"],
+  ["audit log tab","second tab","Every change, newest first.","st.dataframe(list(reversed(log)))"]]},
+ {id:"tests",n:"tests",s:"16 quizzes",tag:"code",t:"tests/",r:"Small automatic checks. Type pytest and they all run. If a later change breaks something, one fails right away.",it:[
+  ["test_registry.py","7 quizzes","The 3 tools load, every fact is valid, both languages exist, unknown stays unknown, wrong answers are refused.","def test_unknown_is_not_the_same_as_no(): ..."],
+  ["test_audit.py","4 quizzes","The diary starts empty, lines are added in order, old lines never change, no erase function exists.","def test_old_lines_never_change(): ..."],
+  ["test_i18n.py","4 quizzes","Every English word has a French one, every fact has a label, switching language really changes the words.","def test_every_english_label_has_a_french_label(): ..."],
+  ["test_setup.py","1 quiz","From step 0: the main folders exist.","def test_folders_exist(): ..."]]}
+];
+const tagName={data:"information",code:"code",screen:"screen"};
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const cards=document.getElementById("cards");
+PARTS.forEach(p=>{const b=document.createElement("button");b.className="card";b.dataset.id=p.id;b.innerHTML=`<div class="n">${p.n}</div><div class="s">${p.s}</div><span class="tag t-${p.tag}">${tagName[p.tag]}</span>`;b.onclick=()=>showPart(p.id);cards.appendChild(b);});
+function showPart(id){
+  const p=PARTS.find(x=>x.id===id);
+  [...cards.children].forEach(c=>c.classList.toggle("on",c.dataset.id===id));
+  document.getElementById("ptitle").textContent=p.t;
+  document.getElementById("prole").textContent=p.r;
+  document.getElementById("items").innerHTML=p.it.map(([n,k,d,c])=>`<details class="item"><summary><code>${esc(n)}</code><span class="k">${esc(k)}</span></summary><div class="d">${esc(d)}<pre>${esc(c)}</pre></div></details>`).join("");
+}
+showPart("reg");
+
+const STEPS=[
+ ["You","1 Type",`<h3>You fill in the form</h3><p>On the AI systems tab you pick HireFast, choose "Number of employees", type <b>300</b> and your name, then press Save.</p><p class="muted">The screen doesn't decide anything. It passes your answer to registry.py.</p>`],
+ ["registry.py · check_value()","2 Check",`<h3>The bouncer checks the answer</h3><p>Is 300 a number? Yes, so it can go in.</p><p class="muted">If you had typed "lots", it would stop here with a message, and nothing would be saved or written in the diary.</p><pre>check_value("employee_count", 300)   # OK</pre>`],
+ ["registry.py · update_fact()","3 Change",`<h3>The card is updated</h3><p>HireFast's number of employees changes from <span class="unk">? unknown</span> to 300. The old answer is kept for the diary.</p><pre>old = update_fact(systems, "hirefast", "employee_count", 300)
+# old = None (unknown)</pre>`],
+ ["registry.py · save_registry()","4 Save",`<h3>The change is saved to the working copy</h3><p>The cards are written to registry.json, so the change is still there next time you open the app.</p><p class="muted">The clean starting copy (demo_systems.json) is not touched.</p>`],
+ ["audit.py · log_action()","5 Record",`<h3>A new line goes in the diary</h3><p>Who, what, when, and before and after.</p><pre>{"when": "2026-11-12T20:15:00+00:00", "who": "Kawtar",
+ "action": "update_fact", "system": "hirefast",
+ "details": {"field": "employee_count", "old": null, "new": 300}}</pre>`],
+ ["You","6 See",`<h3>You see the result</h3><p>HireFast now shows 2 unknown facts instead of 3, and the Audit log tab shows your change at the top.</p><p class="muted">Later, step 3 will use exactly this: answering a follow-up question will run these same steps.</p>`]
+];
+let cur=0;const dots=document.getElementById("dots");
+STEPS.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s[1];b.onclick=()=>go(i);dots.appendChild(b);});
+function go(i){cur=i;document.getElementById("stage").innerHTML=`<div class="who">${STEPS[i][0]}</div>${STEPS[i][2]}`;[...dots.children].forEach((b,j)=>b.classList.toggle("on",j===i));document.getElementById("prev").disabled=i===0;document.getElementById("next").disabled=i===STEPS.length-1;}
+document.getElementById("prev").onclick=()=>go(Math.max(0,cur-1));
+document.getElementById("next").onclick=()=>go(Math.min(STEPS.length-1,cur+1));
+go(0);
+</script>
+</body>
+</html>
