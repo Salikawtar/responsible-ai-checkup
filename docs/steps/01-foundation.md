@@ -10,6 +10,9 @@ The checker and screens all read from these. If the data shape is clear, every l
 
 Think of a school nurse's office before any check-up: you need patient files, a few practice patients, a notebook for what happened, and signs in two languages.
 
+## Visual explainer
+Open [`docs/visual/step-01-foundation.html`](../visual/step-01-foundation.html) in your browser (on your laptop, double-click the file). It shows the six parts, the 10 facts, how the parts connect, and what happens when you change a fact.
+
 ## Tasks
 - [x] Define what a "system" record looks like (the fields the rules need)
 - [x] Write the three demo systems: HireFast, AskMaple, BenefitCheck
@@ -18,7 +21,7 @@ Think of a school nurse's office before any check-up: you need patient files, a 
 - [x] Add `app/locales/en.json` and `fr.json` and a language switch
 - [x] Starter screen: see a system's facts, change a fact, see the audit log
 - [x] Tests: demo systems load, log never edits old lines, every EN label has an FR label (16 tests)
-- [ ] Kawtar runs the app and the tests on her laptop
+- [x] Kawtar runs the app and the tests on her laptop (16 passed)
 
 ## How each file works
 

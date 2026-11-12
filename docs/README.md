@@ -9,6 +9,7 @@ This folder explains how the app is designed and built, step by step. It is writ
 3. Read the file for each step in [steps/](steps/). Each one says what we build, why, the tasks, and what you learn.
 4. Check [decisions.md](decisions.md) when you wonder "why did we do it this way?"
 5. Use [glossary.md](glossary.md) when a word is unclear.
+6. Open the pages in [visual/](visual/) in your browser for interactive, click-to-reveal explanations of each step.
 
 ## How each step file is organized
 
