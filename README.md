@@ -12,6 +12,9 @@ Built for the AI Ladies Lounge Build Lab 2026.
 - `rules/` rule packs in YAML, one file per pack
 - `data/` demo AI systems and the audit log
 - `tests/` automatic tests
+- `docs/` learning guide: architecture, roadmap, step-by-step tasks, decisions, glossary
+
+New here? Start with [docs/README.md](docs/README.md).
 
 ## Run locally
 
