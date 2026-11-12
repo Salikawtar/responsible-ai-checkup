@@ -10,15 +10,20 @@ This is the heart of the app. A wrong rule means a wrong report card.
 
 ## Tasks
 - [ ] Agree on the rule format (see the example below)
+- [ ] Add a `binding` label to every rule: law, good_practice, or proposed
 - [ ] Ontario hiring pack (HireFast demo, written first)
-- [ ] Privacy pack (PIPEDA and privacy commissioner guidance)
-- [ ] Federal government pack (Directive on Automated Decision-Making)
-- [ ] Quebec pack (Law 25 automated decisions)
-- [ ] Human rights and generative AI code packs
-- [ ] Proposed bills pack (C-36, C-34) marked as `proposed`
-- [ ] Each rule: source link, applies_if, requirement, follow-up question (EN/FR), fix
+- [ ] Privacy pack: PIPEDA and Quebec Law 25 automated decisions
+- [ ] Federal government pack: Policy on Service and Digital, Directive on Automated Decision-Making, Algorithmic Impact Assessment
+- [ ] Impact level: short AIA-inspired questions giving I to IV (federal) or low / medium / high (others), marked as an estimate
+- [ ] Human rights: review questions, not pass/fail
+- [ ] Proposed bills (C-36, C-34) labelled `proposed`
+- [ ] List of "coming next" packs, used for the coverage note
+- [ ] Each rule: source link, date checked, applies_if, requirement, follow-up question (EN/FR), fix
 - [ ] Kawtar reviews every rule against its official source
 - [ ] Test: every rule file loads and has all required fields
+
+## Scope decisions
+See decisions D11 to D15 in [decisions.md](../decisions.md): three packs in depth, binding labels, AIA-inspired impact level, human rights as review questions, coverage note.
 
 ## The six steps for each rule
 1. Read the official source
@@ -50,7 +55,8 @@ follow_up:
     fr: Combien d'employés compte votre entreprise?
 fix:
   en: Add a line to every public job posting saying AI is used to screen applicants.
-status: in_force
+binding: law          # or: good_practice, proposed
+checked_on: 2026-11-12
 ```
 
 ## What you learn

@@ -41,3 +41,25 @@ Each entry says what we decided and why. Newest at the bottom.
 ## D10. Facts can be unknown (Nov 12, 2026)
 - Each fact on a system card is yes, no, a value, or unknown (`null`). Unknown is never treated as no.
 - Why: treating unknown as no would make the app accuse people unfairly. Unknown facts become follow-up questions in step 3.
+
+## D11. Three rule packs done well for the demo (Nov 12, 2026)
+- Build three packs in depth: privacy (PIPEDA, Quebec Law 25 automated decisions), Ontario hiring (ESA job posting AI disclosure), federal government (Policy on Service and Digital, Directive on Automated Decision-Making, Algorithmic Impact Assessment).
+- Other packs (other provinces, health, finance, marketing claims) show as "coming next".
+- Why: one wrong legal claim in a demo hurts more than a missing pack.
+- Packs are organized by law, not by business, so a new business reuses them automatically. A new law or sector means a new pack, never a rebuild.
+
+## D12. Every rule is labelled by how binding it is (Nov 12, 2026)
+- Law in force: can be "not met". Voluntary code or guidance: "good practice". Proposed bill (C-36, C-34): "coming", never "not met".
+- Why: this distinction is what makes the app credible to governance people.
+
+## D13. Impact level inspired by the AIA (Nov 12, 2026)
+- Federal tools get an estimated AIA level (I to IV) from a short set of key questions. Other tools get low, medium or high, marked "inspired by the AIA".
+- Honest limit: the official AIA has 100+ questions, so ours is an estimate. The report says so and points federal teams to the official AIA tool.
+- Why: a recognized Canadian scale gives the report card a clear risk level at the top.
+
+## D14. Human rights shown as risks to review, not pass/fail (Nov 12, 2026)
+- Discrimination can't be judged from a description, so the app asks review questions (for example "Has the tool been tested for bias?") instead of giving met / not met.
+
+## D15. Coverage note on every report (Nov 12, 2026)
+- Each report says what was checked and what was not, for example "Checked: privacy, Ontario hiring. Not checked: health rules."
+- Why: a business we have no pack for gets an honest "not checked", never a false "all clear".
