@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import streamlit as st
 
-from app import audit, registry
+from app import audit, impact, registry, rules
 from app.i18n import LANGUAGES, t
 
 st.set_page_config(page_title="Responsible AI Check-up", page_icon="✅", layout="wide")
@@ -33,7 +33,7 @@ def show_value(value):
     return str(value)
 
 
-tab_systems, tab_audit = st.tabs([t("tab_systems", lang), t("tab_audit", lang)])
+tab_systems, tab_rules, tab_audit = st.tabs([t("tab_systems", lang), t("tab_rules", lang), t("tab_audit", lang)])
 
 # ---- Systems tab -----------------------------------------------------------
 with tab_systems:
@@ -44,17 +44,32 @@ with tab_systems:
     st.write(system["description"][lang])
 
     missing = registry.unknown_facts(system)
-    st.metric(t("unknown_count", lang), len(missing))
+    result = impact.estimate(system)
+    if result["level"] is None:
+        impact_text = t("impact_unknown", lang)
+    elif system.get("org_type") == "federal_government":
+        impact_text = f'{t("level", lang)} {result["label"]}'
+    else:
+        impact_text = t(f'impact_{result["label"]}', lang)
 
+    left, right = st.columns(2)
+    left.metric(t("unknown_count", lang), len(missing))
+    right.metric(t("impact_level", lang), impact_text, help=t("impact_note", lang))
+
+    # Facts are shown in three groups so the list stays readable.
     st.subheader(t("facts", lang))
-    rows = [{t("field", lang): t(f"field_{f}", lang), "": show_value(system.get(f))} for f in registry.FIELDS]
-    st.table(rows)
+    for group, fields in registry.GROUPS.items():
+        with st.expander(t(f"group_{group}", lang), expanded=(group == "about")):
+            rows = [{t("field", lang): t(f"field_{f}", lang), "": show_value(system.get(f))} for f in fields]
+            st.table(rows)
 
     # Changing a fact: the change is saved AND written to the audit log.
     with st.expander(t("edit_fact", lang)):
         with st.form("edit"):
             field = st.selectbox(t("field", lang), list(registry.FIELDS), format_func=lambda f: t(f"field_{f}", lang))
             raw = st.text_input(t("new_value", lang), help="yes / no / a number / text, or leave empty for unknown")
+            if field in registry.CHOICES:
+                st.caption(" / ".join(registry.CHOICES[field]))
             who = st.text_input(t("your_name", lang))
             submitted = st.form_submit_button(t("save", lang))
 
@@ -82,6 +97,28 @@ with tab_systems:
                     st.rerun()
                 except ValueError as e:
                     st.error(str(e))
+
+# ---- Rule packs tab --------------------------------------------------------
+with tab_rules:
+    st.caption(t("rules_note", lang))
+    for pack in rules.load_packs():
+        st.subheader(pack["name"][lang])
+        st.write(pack["summary"][lang])
+        for rule in pack["rules"]:
+            label = t(f'binding_{rule["binding"]}', lang)
+            with st.expander(f'{rule["title"][lang]}  ·  {label}'):
+                st.write(rule["explain"][lang])
+                st.markdown(f'**{t("fix", lang)}:** {rule["fix"][lang]}')
+                st.markdown(f'**{t("source", lang)}:** [{rule["source"]["name"]}]({rule["source"]["url"]}), {rule["source"]["citation"]}')
+                st.caption(f'{t("verified_" + rule["verification"]["level"], lang)} · {t("checked_on", lang)} {pack["checked_on"]}')
+
+    st.subheader(t("review_questions", lang))
+    for question in rules.load_review_questions()["questions"]:
+        st.markdown(f"- {question[lang]}")
+
+    st.subheader(t("coming_next", lang))
+    for item in rules.load_coming_next():
+        st.markdown(f'- {item["name"][lang]}')
 
 # ---- Audit log tab ---------------------------------------------------------
 with tab_audit:

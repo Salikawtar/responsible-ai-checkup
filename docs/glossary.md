@@ -18,3 +18,8 @@
 | Commit | A saved snapshot of the project with a message | Push |
 | Push | Sending your commits to GitHub | Commit |
 | Test (pytest) | A small script that checks the code gives the expected answer | |
+| Binding label | How strong a rule is: law, mandatory policy, good practice, or proposed | Verification level |
+| Verification level | How well we checked a rule: official or secondary | Binding label |
+| Impact level | An estimate of how much is at stake, inspired by the federal AIA | Official AIA level |
+| applies_if | The conditions that make a rule relevant | requirement |
+| requirement | What must be true to pass a rule that applies | applies_if |

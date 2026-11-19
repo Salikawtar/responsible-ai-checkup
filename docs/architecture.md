@@ -41,7 +41,7 @@ flowchart LR
 | Part | What it holds | Format |
 |---|---|---|
 | Registry | The AI systems being checked and their facts | `data/registry.json` |
-| Rule packs | The rules, grouped by topic | `rules/*.yaml` |
+| Rule packs | The rules, grouped by law, plus follow-up questions, impact points, review questions and the coming-next list | `rules/*.yaml` |
 | Audit log | Every reviewer action, never edited or deleted | `data/audit_log.jsonl` |
 | Translations | Every label in EN and FR | `app/locales/*.json` |
 

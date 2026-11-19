@@ -52,3 +52,10 @@ def test_wrong_kind_of_value_is_refused():
         registry.update_fact(systems, "hirefast", "employee_count", True)
     with pytest.raises(ValueError):
         registry.update_fact(systems, "hirefast", "made_up_field", 1)
+
+
+def test_text_facts_with_fixed_answers_refuse_other_words():
+    systems = registry.load_demo_systems()
+    registry.update_fact(systems, "hirefast", "reversibility", "hard")
+    with pytest.raises(ValueError):
+        registry.update_fact(systems, "hirefast", "reversibility", "sort of")

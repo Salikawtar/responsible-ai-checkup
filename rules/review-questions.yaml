@@ -1,0 +1,26 @@
+# Human rights: questions for a person to review, not pass/fail rules (decision D14).
+# Discrimination cannot be judged from a description, so the report lists these as "risks to review".
+
+source:
+  name: Canadian Human Rights Act and provincial human rights codes (for example the Ontario Human Rights Code)
+verification:
+  level: secondary
+  note: General principle that decisions about people must not discriminate on protected grounds. Not a legal test.
+
+questions:
+  - id: HR-BIAS-TESTING
+    applies_if: {decides_about_people: true}
+    en: Has the tool been tested to see whether it treats groups differently (for example by gender, age, disability or ethnic origin)?
+    fr: L'outil a-t-il été testé pour vérifier s'il traite des groupes différemment (par exemple selon le genre, l'âge, le handicap ou l'origine ethnique) ?
+  - id: HR-PROXIES
+    applies_if: {decides_about_people: true}
+    en: Could any input act as a stand-in for a protected characteristic (for example postal code, first name, or gaps in a résumé)?
+    fr: Une donnée d'entrée pourrait-elle servir d'indicateur indirect d'une caractéristique protégée (par exemple le code postal, le prénom ou des interruptions dans un CV) ?
+  - id: HR-ACCOMMODATION
+    applies_if: {decides_about_people: true}
+    en: Can a person ask for another way to be assessed if the tool does not work fairly for them (for example because of a disability)?
+    fr: Une personne peut-elle demander un autre mode d'évaluation si l'outil ne fonctionne pas équitablement pour elle (par exemple en raison d'un handicap) ?
+  - id: HR-MONITORING
+    applies_if: {decides_about_people: true}
+    en: Does someone regularly check the tool's results for unfair patterns after launch?
+    fr: Quelqu'un vérifie-t-il régulièrement, après le lancement, si les résultats de l'outil présentent des tendances inéquitables ?
