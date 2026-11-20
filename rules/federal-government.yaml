@@ -15,7 +15,7 @@ name:
 summary:
   en: Requirements for federal institutions that automate decisions about people.
   fr: Exigences pour les institutions fédérales qui automatisent des décisions concernant des personnes.
-checked_on: 2026-11-12
+checked_on: 2026-11-20
 parent_policy:
   name: Policy on Service and Digital (Treasury Board)
   url: https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32603
@@ -23,8 +23,8 @@ parent_policy:
 rules:
   - id: DADM-AIA
     title:
-      en: Complete and publish an Algorithmic Impact Assessment before launch
-      fr: Réaliser et publier une évaluation de l'incidence algorithmique avant la mise en production
+      en: Complete, approve and publish an Algorithmic Impact Assessment before launch
+      fr: Réaliser, approuver et publier une évaluation de l'incidence algorithmique avant la mise en production
     binding: mandatory_policy
     source: &dadm
       name: Directive on Automated Decision-Making (Treasury Board of Canada)
@@ -32,11 +32,10 @@ rules:
       url: https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592
       in_force: 2019-04-01
     verification: &dadm_check
-      level: secondary
+      level: official
       note: >
-        Based on Treasury Board's published comparison of text changes to the Directive (Nov 2024)
-        and the federal Guide to Peer Review. The official Directive page could not be opened from
-        this session. Section numbers and level requirements to confirm against the current version.
+        Section 6 and Appendix C of the Directive reviewed by Kawtar on the Treasury Board site,
+        Nov 20, 2026. Section numbers follow the current version of the Directive.
     applies_if: &federal_ads
       org_type: federal_government
       decides_about_people: true
@@ -48,8 +47,8 @@ rules:
           en: The Directive requires the assessment to be completed and its results published before the system goes live.
           fr: La Directive exige que l'évaluation soit réalisée et ses résultats publiés avant la mise en production.
     explain:
-      en: Before an automated decision system goes into production, the department must complete an Algorithmic Impact Assessment and publish the final results on the Open Government Portal. The result sets the impact level, from 1 to 4.
-      fr: Avant la mise en production d'un système décisionnel automatisé, le ministère doit réaliser une évaluation de l'incidence algorithmique et en publier les résultats finaux sur le Portail du gouvernement ouvert. Le résultat fixe le niveau d'incidence, de 1 à 4.
+      en: Before an automated decision system goes into production, the department must complete and approve an Algorithmic Impact Assessment and publish the final results, in an accessible format, on the Open Government Portal. The result sets the impact level, from 1 to 4.
+      fr: Avant la mise en production d'un système décisionnel automatisé, le ministère doit réaliser et approuver une évaluation de l'incidence algorithmique et en publier les résultats finaux, dans un format accessible, sur le Portail du gouvernement ouvert. Le résultat fixe le niveau d'incidence, de 1 à 4.
     fix:
       en: Complete the official AIA questionnaire, get it approved, and publish the results on the Open Government Portal.
       fr: Remplir le questionnaire officiel de l'EIA, le faire approuver et publier les résultats sur le Portail du gouvernement ouvert.
@@ -72,8 +71,8 @@ rules:
           en: The Directive requires testing for unintended bias before the system is used on real cases.
           fr: La Directive exige de vérifier les biais involontaires avant d'utiliser le système sur des cas réels.
     explain:
-      en: Before production, the data and the underlying model must be tested for accuracy, unintended bias and other factors that could unfairly affect outcomes.
-      fr: Avant la mise en production, les données et le modèle doivent être testés pour l'exactitude, les biais involontaires et les autres facteurs pouvant influencer injustement les résultats.
+      en: Before production, the data and the underlying model must be tested for accuracy, unintended bias and any factor that could unfairly affect outcomes or violate human rights and freedoms.
+      fr: Avant la mise en production, les données et le modèle doivent être testés pour l'exactitude, les biais involontaires et tout facteur pouvant influencer injustement les résultats ou porter atteinte aux droits et libertés de la personne.
     fix:
       en: Run and document bias tests across relevant groups, and plan regular monitoring after launch.
       fr: Réaliser et documenter des tests de biais pour les groupes concernés, et prévoir une surveillance régulière après le lancement.
@@ -109,7 +108,7 @@ rules:
     binding: mandatory_policy
     source:
       <<: *dadm
-      citation: s. 6.4.1
+      citation: s. 6.4.1 and 6.4.1.1
     verification: *dadm_check
     applies_if: *federal_ads
     requirement:
@@ -128,27 +127,24 @@ rules:
 
   - id: DADM-NOTICE
     title:
-      en: Give notice that an automated system makes or helps make the decision (level 2 and up)
-      fr: Aviser qu'un système automatisé prend la décision ou y contribue (niveau 2 et plus)
+      en: Give plain-language notice that an automated system makes or helps make the decision
+      fr: Aviser en langage clair qu'un système automatisé prend la décision ou y contribue
     binding: mandatory_policy
     source:
       <<: *dadm
-      citation: s. 6.2.1 and Appendix C
+      citation: s. 6.2.1, 6.2.2 and Appendix C
     verification: *dadm_check
-    applies_if:
-      org_type: federal_government
-      decides_about_people: true
-      impact_level: ">= 2"
+    applies_if: *federal_ads
     requirement:
       notice_given: true
     follow_up:
       - fact: notice_given
         why:
-          en: From impact level 2, people must be told before the decision, in plain language, on every service channel.
-          fr: À partir du niveau 2, les personnes doivent être avisées avant la décision, en langage clair, dans tous les modes de prestation.
+          en: At every impact level, people must be told before the decision, in plain language, on every service channel in use.
+          fr: À tous les niveaux d'incidence, les personnes doivent être avisées avant la décision, en langage clair, dans tous les modes de prestation utilisés.
     explain:
-      en: From impact level 2, plain-language notice must be given through all service channels in use (website, in person, mail, phone) that the decision is made or assisted by an automated system.
-      fr: À partir du niveau d'incidence 2, un avis en langage clair doit être donné dans tous les modes de prestation utilisés (site Web, en personne, courrier, téléphone) indiquant que la décision est prise ou appuyée par un système automatisé.
+      en: At every impact level, a prominent plain-language notice must be given through all service channels in use (Internet, in person, mail or telephone) that the decision will be made or assisted by an automated system. At levels 3 and 4, the notice must also direct clients to the published explanation of how the system works.
+      fr: À tous les niveaux d'incidence, un avis bien visible et en langage clair doit être donné dans tous les modes de prestation utilisés (Internet, en personne, courrier ou téléphone) indiquant que la décision sera prise ou appuyée par un système automatisé. Aux niveaux 3 et 4, l'avis doit aussi diriger les clients vers l'explication publiée du fonctionnement du système.
     fix:
       en: Add a prominent plain-language notice to the application form, the web page and letters.
       fr: Ajouter un avis bien visible et en langage clair au formulaire de demande, à la page Web et aux lettres.
@@ -160,10 +156,8 @@ rules:
     binding: mandatory_policy
     source:
       <<: *dadm
-      citation: s. 6.3.6 and Appendix C
-    verification:
-      level: official
-      note: Peer review at impact levels 2 to 4 (at least one expert at levels 2 and 3, at least two at level 4) read in the federal Guide to Peer Review of Automated Decision Systems on canada.ca (Nov 12, 2026). Section number to confirm.
+      citation: s. 6.3.7 and Appendix C
+    verification: *dadm_check
     applies_if:
       org_type: federal_government
       decides_about_people: true
@@ -189,7 +183,7 @@ rules:
     binding: mandatory_policy
     source:
       <<: *dadm
-      citation: s. 6.3.11 and Appendix C
+      citation: s. 6.3.13 and Appendix C
     verification: *dadm_check
     applies_if:
       org_type: federal_government

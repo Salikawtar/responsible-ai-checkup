@@ -1,5 +1,5 @@
 # Rule pack: Privacy (private sector)
-# Covers the federal law (PIPEDA), Quebec's automated decision rule, one good practice, and one proposed bill.
+# Covers the federal law (PIPEDA), Quebec's automated decision rules, one good practice, and one proposed bill.
 #
 # Who PIPEDA covers, in plain words:
 #   - businesses handling personal information in commercial activities (customers, the public)
@@ -14,7 +14,7 @@ name:
 summary:
   en: Privacy rules for businesses whose AI tool uses personal information.
   fr: Règles de protection des renseignements personnels pour les entreprises dont l'outil d'IA en utilise.
-checked_on: 2026-11-12
+checked_on: 2026-11-20
 
 rules:
   - id: PIPEDA-ACCOUNTABILITY
@@ -153,12 +153,12 @@ rules:
     binding: law
     source:
       name: Act respecting the protection of personal information in the private sector (Quebec), as amended by Law 25
-      citation: CQLR c. P-39.1, s. 12.1
+      citation: CQLR c. P-39.1, s. 12.1 (2021, c. 25, s. 110)
       url: https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1
       in_force: 2023-09-22
     verification:
-      level: secondary
-      note: Based on several law firm summaries and a quoted extract of s. 12.1 (Nov 12, 2026). The official LégisQuébec text could not be opened from this session. To confirm.
+      level: official
+      note: Text of s. 12.1 reviewed by Kawtar on LégisQuébec, Nov 20, 2026. The in-force date (Sept 22, 2023) comes from law firm summaries.
     applies_if:
       org_type: private_business
       province: QC
@@ -177,8 +177,8 @@ rules:
           en: The person must be told no later than when they are told the decision.
           fr: La personne doit en être informée au plus tard au moment où la décision lui est communiquée.
     explain:
-      en: In Quebec, a business that uses personal information to make a decision based exclusively on automated processing must tell the person, at the latest when it tells them the decision. On request it must also say what information was used and the main reasons and factors.
-      fr: Au Québec, une entreprise qui utilise des renseignements personnels pour rendre une décision fondée exclusivement sur un traitement automatisé doit en informer la personne au plus tard au moment de lui communiquer la décision. Sur demande, elle doit aussi indiquer les renseignements utilisés ainsi que les raisons et principaux facteurs.
+      en: In Quebec, a business that uses personal information to make a decision based exclusively on automated processing must tell the person, at the latest when it tells them the decision. On request, it must also explain the decision (see QC-12.1-EXPLAIN).
+      fr: Au Québec, une entreprise qui utilise des renseignements personnels pour rendre une décision fondée exclusivement sur un traitement automatisé doit en informer la personne au plus tard au moment de lui communiquer la décision. Sur demande, elle doit aussi expliquer la décision (voir QC-12.1-EXPLAIN).
     fix:
       en: Add a clear line to the decision message, such as "This decision was made by an automated system", with how to ask for details.
       fr: Ajouter une mention claire au message de décision, par exemple « Cette décision a été rendue par un système automatisé », avec la marche à suivre pour obtenir des précisions.
@@ -190,12 +190,12 @@ rules:
     binding: law
     source:
       name: Act respecting the protection of personal information in the private sector (Quebec), as amended by Law 25
-      citation: CQLR c. P-39.1, s. 12.1
+      citation: CQLR c. P-39.1, s. 12.1 (2021, c. 25, s. 110)
       url: https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1
       in_force: 2023-09-22
     verification:
-      level: secondary
-      note: Same sources as QC-12.1-INFORM. To confirm against the official text.
+      level: official
+      note: Text of s. 12.1 reviewed by Kawtar on LégisQuébec, Nov 20, 2026. The in-force date (Sept 22, 2023) comes from law firm summaries.
     applies_if:
       org_type: private_business
       province: QC
@@ -216,6 +216,42 @@ rules:
       en: Set up a contact point and train a staff member who has the authority to change the automated decision.
       fr: Créer un point de contact et former un membre du personnel ayant le pouvoir de modifier la décision automatisée.
 
+  - id: QC-12.1-EXPLAIN
+    title:
+      en: On request, explain an automated decision and say the information can be corrected (Quebec)
+      fr: Sur demande, expliquer une décision automatisée et indiquer que les renseignements peuvent être rectifiés (Québec)
+    binding: law
+    source:
+      name: Act respecting the protection of personal information in the private sector (Quebec), as amended by Law 25
+      citation: CQLR c. P-39.1, s. 12.1, second paragraph (2021, c. 25, s. 110)
+      url: https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1
+      in_force: 2023-09-22
+    verification:
+      level: official
+      note: >
+        Text of s. 12.1 reviewed by Kawtar on LégisQuébec, Nov 20, 2026. Simplification: one fact
+        ("can explain results on request") stands in for three duties (information used, reasons
+        and principal factors and parameters, right to correction).
+    applies_if:
+      org_type: private_business
+      province: QC
+      uses_personal_info: true
+      decides_about_people: true
+      fully_automated: true
+    requirement:
+      explains_decisions_on_request: true
+    follow_up:
+      - fact: explains_decisions_on_request
+        why:
+          en: In Quebec, a person can ask what information was used and why the automated decision was made.
+          fr: Au Québec, une personne peut demander quels renseignements ont été utilisés et pourquoi la décision automatisée a été rendue.
+    explain:
+      en: When the person asks, the business must tell them the personal information used to make the decision, the reasons and the principal factors and parameters that led to it, and that they have the right to have that information corrected.
+      fr: À la demande de la personne, l'entreprise doit lui indiquer les renseignements personnels utilisés pour rendre la décision, les raisons ainsi que les principaux facteurs et paramètres ayant mené à la décision, et son droit de faire rectifier ces renseignements.
+    fix:
+      en: Keep a record of the information and main factors behind each automated decision, and set up a way to answer requests and correct information.
+      fr: Conserver une trace des renseignements et des principaux facteurs de chaque décision automatisée, et prévoir un moyen de répondre aux demandes et de rectifier les renseignements.
+
   - id: OPC-GENAI-DISCLOSE
     title:
       en: Tell people when they are talking to a generative AI tool
@@ -223,12 +259,15 @@ rules:
     binding: good_practice
     source:
       name: Privacy commissioners' principles for responsible, trustworthy and privacy-protective generative AI technologies (2023)
-      citation: Openness principle
+      citation: Principle 4 (Openness), organizations using generative AI systems
       url: https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/gd_principles_ai/
       in_force: null
     verification:
-      level: secondary
-      note: Written from prior knowledge of the 2023 principles. The page was not opened in this session. To confirm the wording and the link.
+      level: official
+      note: >
+        Principle 4 (Openness) reviewed by Kawtar on the Privacy Commissioner's site, Nov 20, 2026
+        (document dated Dec 7, 2023). The document uses "should", and notes that many of its points
+        are already required by privacy law depending on the organization.
     applies_if:
       is_generative: true
       talks_to_public: true
@@ -243,8 +282,8 @@ rules:
       en: Canadian privacy regulators recommend being open about the use of generative AI, including letting people know when they are interacting with it. This is guidance, not a legal duty by itself.
       fr: Les autorités canadiennes de protection de la vie privée recommandent la transparence sur l'utilisation de l'IA générative, notamment en informant les personnes qu'elles interagissent avec elle. Il s'agit d'une orientation et non d'une obligation légale en soi.
     fix:
-      en: Show a short notice at the start of the chat, such as "You are chatting with an AI assistant."
-      fr: Afficher un court avis au début de la conversation, par exemple « Vous discutez avec un assistant IA. »
+      en: Show a short notice at the start of the chat, such as "You are chatting with an AI assistant." Also tell people about privacy risks and how to reduce them, for example not typing personal information unless needed.
+      fr: Afficher un court avis au début de la conversation, par exemple « Vous discutez avec un assistant IA. » Informer aussi les personnes des risques pour la vie privée et des moyens de les réduire, par exemple ne pas saisir de renseignements personnels sans nécessité.
 
   - id: C36-ADM-EXPLANATION
     title:
@@ -253,26 +292,34 @@ rules:
     binding: proposed
     source:
       name: Bill C-36, Protecting Privacy and Consumer Data Act (tabled June 15, 2026)
-      citation: Bill C-36, automated decision system provisions
-      url: https://www.parl.ca/legisinfo/en/bills
+      citation: Bill C-36, Protecting Privacy and Consumer Data Act, s. 2, 62(2)(c) and 63(4) to (6), first reading version
+      url: https://www.parl.ca/legisinfo/en/bill/45-1/C-36
       in_force: null
     verification:
-      level: secondary
-      note: Based on law firm summaries of the bill as tabled (Nov 12, 2026). Not law. Wording may change in Parliament. Bill text and current stage to confirm on LEGISinfo.
+      level: official
+      note: >
+        Reviewed by Kawtar against the first reading text of the bill and the Library of Parliament
+        legislative summary, Nov 20, 2026. Not law. Wording may change in Parliament, and the act
+        would come into force on a day fixed by order. Current stage shown on LEGISinfo.
     applies_if:
       org_type: private_business
       uses_personal_info: true
       decides_about_people: true
+      affects_rights_or_money: true
     requirement:
       explains_decisions_on_request: true
     follow_up:
+      - fact: affects_rights_or_money
+        why:
+          en: The bill only covers predictions, recommendations or decisions that could have a legal or similarly significant effect on a person.
+          fr: Le projet de loi vise seulement les prédictions, recommandations ou décisions pouvant avoir un effet juridique ou un effet important semblable sur une personne.
       - fact: explains_decisions_on_request
         why:
           en: If the bill passes, people could ask for an explanation of automated decisions with a significant effect on them.
           fr: Si le projet de loi est adopté, les personnes pourraient demander une explication des décisions automatisées ayant un effet important sur elles.
     explain:
-      en: The bill would require businesses to publish a general account of how they use automated decision systems for significant decisions, and to explain a prediction, recommendation or decision when the person asks.
-      fr: Le projet de loi obligerait les entreprises à publier une description générale de leur utilisation de systèmes décisionnels automatisés pour les décisions importantes, et à expliquer une prédiction, une recommandation ou une décision à la demande de la personne.
+      en: The bill would require businesses to publish a general account of how they use automated decision systems for significant decisions, and to explain a prediction, recommendation or decision when the person asks. The explanation would cover the type of personal information used, its source, and the reasons or principal factors. The person could also make written representations to an employee who is able to review the result.
+      fr: Le projet de loi obligerait les entreprises à publier une description générale de leur utilisation de systèmes décisionnels automatisés pour les décisions importantes, et à expliquer une prédiction, une recommandation ou une décision à la demande de la personne. L'explication porterait sur le type de renseignements personnels utilisés, leur source et les raisons ou principaux facteurs. La personne pourrait aussi présenter des observations écrites à un employé en mesure de réviser le résultat.
     fix:
       en: Start documenting what the tool uses and the main factors behind its results, so you can explain them when asked.
       fr: Commencer à documenter ce que l'outil utilise et les principaux facteurs de ses résultats, afin de pouvoir les expliquer sur demande.

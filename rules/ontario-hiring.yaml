@@ -9,7 +9,7 @@ name:
 summary:
   en: Rules for Ontario employers that use AI when hiring.
   fr: Règles pour les employeurs ontariens qui utilisent l'IA à l'embauche.
-checked_on: 2026-11-12
+checked_on: 2026-11-20
 
 rules:
   - id: ON-ESA-AI-DISCLOSURE
@@ -19,15 +19,14 @@ rules:
     binding: law
     source:
       name: Employment Standards Act, 2000 (Ontario), Part III.1, and O. Reg. 476/24
-      citation: ESA s. 8.4; O. Reg. 476/24 (definitions and small-employer exemption)
-      url: https://www.ontario.ca/document/your-guide-employment-standards-act-0/recent-changes
+      citation: ESA s. 8.4(1); O. Reg. 476/24, s. 1 (exemption) and s. 2(1) (definitions)
+      url: https://www.ontario.ca/laws/regulation/r24476
       in_force: 2026-01-01
     verification:
       level: official
       note: >
-        Requirement and in-force date read on the Ontario government's ESA guide (Nov 12, 2026).
-        The section number (8.4) and the "fewer than 25 employees on the day the posting is posted"
-        exemption come from law firm summaries. To confirm on e-Laws.
+        Reviewed by Kawtar on e-Laws, Nov 20, 2026 (regulation current to Nov 17, 2026, no amendments).
+        ESA s. 8.4(1) and O. Reg. 476/24 s. 1 and s. 2(1) match this rule.
     applies_if:
       province: ON
       sector: employment
@@ -42,15 +41,15 @@ rules:
           fr: La règle ne s'applique pas aux employeurs de moins de 25 employés le jour de l'affichage.
       - fact: advertises_jobs_publicly
         why:
-          en: The rule only covers job postings advertised to the general public, not internal postings.
-          fr: La règle vise seulement les offres annoncées au grand public, pas les affichages internes.
+          en: The rule only covers postings for a specific position advertised to the general public. It leaves out internal postings, general recruitment campaigns, help wanted signs, and jobs where the work is done outside Ontario.
+          fr: La règle vise seulement les offres pour un poste précis annoncées au grand public. Elle exclut les affichages internes, les campagnes générales de recrutement, les affiches « nous embauchons » et les postes dont le travail se fait hors de l'Ontario.
       - fact: posting_discloses_ai
         why:
           en: This is what the rule requires since January 1, 2026.
           fr: C'est ce que la règle exige depuis le 1er janvier 2026.
     explain:
-      en: Since January 1, 2026, an Ontario employer with 25 or more employees that uses AI to screen, assess or select applicants must say so in the public job posting.
-      fr: Depuis le 1er janvier 2026, un employeur ontarien de 25 employés ou plus qui utilise l'IA pour présélectionner, évaluer ou choisir des candidats doit l'indiquer dans l'offre d'emploi publique.
+      en: Since January 1, 2026, an Ontario employer with 25 or more employees that uses AI to screen, assess or select applicants must say so in the public job posting. Internal postings, general recruitment campaigns and jobs performed outside Ontario are not covered.
+      fr: Depuis le 1er janvier 2026, un employeur ontarien de 25 employés ou plus qui utilise l'IA pour présélectionner, évaluer ou choisir des candidats doit l'indiquer dans l'offre d'emploi publique. Les affichages internes, les campagnes générales de recrutement et les postes exercés hors de l'Ontario ne sont pas visés.
     fix:
       en: Add one sentence to every public job posting, for example "We use artificial intelligence to help screen and assess applications."
       fr: Ajouter une phrase à chaque offre d'emploi publique, par exemple « Nous utilisons l'intelligence artificielle pour aider à présélectionner et évaluer les candidatures. »
