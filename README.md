@@ -4,7 +4,7 @@ A check-up for your AI project. Describe your AI tool in plain words, answer a f
 
 Built for the AI Ladies Lounge Build Lab 2026.
 
-> Status: early setup. Not legal advice.
+> Status: steps 0 to 3 of 8 built (foundation, rule packs, intake and follow-up questions). The report card comes next. Not legal advice.
 
 ## Project structure
 
@@ -22,3 +22,5 @@ New here? Start with [docs/README.md](docs/README.md).
 pip install -r requirements.txt
 streamlit run app/main.py
 ```
+
+The app runs in demo mode without any key. To read your own descriptions, copy `.env.example` to `.env` and add an OpenRouter key.

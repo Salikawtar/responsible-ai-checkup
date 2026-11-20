@@ -89,6 +89,11 @@ def condition_problems(conditions):
         for value in values:
             if fact in CHOICES and value not in CHOICES[fact]:
                 problems.append(f"'{fact}' cannot be '{value}'")
+            # The value must be the right kind for the fact. This catches a YAML trap:
+            # an unquoted ON, YES or NO is read as true or false, not as text.
+            kind = FIELDS.get(fact, int)
+            if type(value) is not kind:
+                problems.append(f"'{fact}' needs a {kind.__name__} value, got {value!r} (put text in quotes)")
     return problems
 
 

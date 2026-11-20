@@ -54,7 +54,7 @@ Think of the rule book for the nurse's office: before any check-up, we write dow
     level: official                  # or: secondary
     note: ...
   applies_if:                        # ALL of these must be true for the rule to apply
-    province: ON
+    province: "ON"
     sector: employment
     advertises_jobs_publicly: true
     employee_count: ">= 25"
@@ -70,7 +70,7 @@ Think of the rule book for the nurse's office: before any check-up, we write dow
 ### The four ways to write a condition
 | Written as | Means |
 |---|---|
-| `province: ON` | equals |
+| `province: "ON"` | equals (text goes in quotes) |
 | `employee_count: ">= 25"` | at least |
 | `whose_info: {in: [customers, public]}` | one of |
 | `province: {not_in: [QC, BC, AB]}` | none of |

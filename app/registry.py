@@ -124,3 +124,22 @@ def update_fact(systems, system_id, field, value):
 def unknown_facts(system):
     """List the facts we don't know yet for one system."""
     return [f for f in FIELDS if system.get(f) is None]
+
+
+def add_system(systems, name, description, facts, sources):
+    """Add a new system card built from an intake. Returns the new card.
+
+    `sources` says where each fact came from: "description", "guessed" or "answer".
+    """
+    for field, value in facts.items():
+        check_value(field, value)
+    base = "".join(c if c.isalnum() else "-" for c in name.lower()).strip("-") or "system"
+    system_id, n = base, 2
+    while get_system(systems, system_id):
+        system_id, n = f"{base}-{n}", n + 1
+    system = {"id": system_id, "name": name, "description": {"en": description, "fr": description}}
+    for field in FIELDS:
+        system[field] = facts.get(field)
+    system["sources"] = dict(sources)
+    systems.append(system)
+    return system

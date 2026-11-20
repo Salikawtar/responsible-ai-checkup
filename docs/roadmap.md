@@ -7,8 +7,8 @@ Demo target: end of November 2026 (AI Ladies Lounge Build Lab).
 | 0 | [Setup](steps/00-setup.md) | Done | Opus, medium |
 | 1 | [Foundation](steps/01-foundation.md) | Done | Opus, medium |
 | 2 | [Rule packs](steps/02-rule-packs.md) | Done, reviewed | Fable, medium |
-| 3 | [Intake and follow-up questions](steps/03-intake-followups.md) | Next | Opus, medium |
-| 4 | [Checker](steps/04-checker.md) | Not started | Opus, medium |
+| 3 | [Intake and follow-up questions](steps/03-intake-followups.md) | Built, waiting for a try | Fable, medium |
+| 4 | [Checker](steps/04-checker.md) | Next | Opus, medium |
 | 5 | [Report card](steps/05-report-card.md) | Not started | Opus, medium |
 | 6 | [Reviewer and audit log](steps/06-reviewer.md) | Not started | Opus, medium |
 | 7 | [PDF export](steps/07-pdf.md) | Not started | Opus, medium |
