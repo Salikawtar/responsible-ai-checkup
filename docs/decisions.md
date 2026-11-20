@@ -81,3 +81,12 @@ Each entry says what we decided and why. Newest at the bottom.
 - PIPEDA rules apply when a private business handles customer or public information, or is federally regulated, outside QC, BC and AB.
 - Consequence: PIPEDA is "not applicable" to HireFast's job applicants (provincially regulated employer in Ontario).
 - Honest limit: real scope questions (cross-border flows, exemption orders) are more detailed than this.
+
+## D20. Rules reviewed against the official texts (Nov 20, 2026)
+- Kawtar read the official pages for 12 rules and compared them with the rule files.
+- Found and fixed: federal notice applies from impact level I (the rule said level 2), two wrong section numbers in the Directive (peer review is 6.3.7, human involvement is 6.3.13), and Bill C-36 narrowed to decisions with a legal or similarly significant effect.
+- Added a third Quebec rule, QC-12.1-EXPLAIN, for the duty to explain an automated decision on request. 17 rules in total.
+- Why it matters: without the review, the app would have told a level I federal tool that notice did not apply to it.
+
+## D21. Keep the one proposed rule (Nov 20, 2026)
+- Bill C-36 is not law, so its rule has no legal weight. It stays because it shows the "proposed" label and feeds the "rule changed" alert, and it can never count against a tool.

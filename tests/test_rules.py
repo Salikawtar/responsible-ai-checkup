@@ -69,3 +69,33 @@ def test_review_questions_and_coming_next_are_bilingual():
     for item in rules.load_coming_next():
         assert item["name"]["en"] and item["name"]["fr"]
         assert rules.condition_problems(item["relevant_if"]) == []
+
+
+def rule(rule_id):
+    return next(r for r in rules.all_rules() if r["id"] == rule_id)
+
+
+def test_there_are_17_rules():
+    assert len(rules.all_rules()) == 17
+
+
+def test_federal_notice_applies_at_every_impact_level():
+    # Found in Kawtar's review (Nov 20, 2026): Appendix C requires notice from level I.
+    assert "impact_level" not in rule("DADM-NOTICE")["applies_if"]
+
+
+def test_peer_review_and_human_decision_still_depend_on_the_level():
+    assert rule("DADM-PEER-REVIEW")["applies_if"]["impact_level"] == ">= 2"
+    assert rule("DADM-HUMAN-DECISION")["applies_if"]["impact_level"] == ">= 3"
+
+
+def test_bill_c36_only_covers_significant_decisions_and_can_never_fail():
+    c36 = rule("C36-ADM-EXPLANATION")
+    assert c36["applies_if"]["affects_rights_or_money"] is True
+    assert c36["binding"] == "proposed"
+
+
+def test_quebec_has_three_rules_from_section_12_1():
+    quebec = [r for r in rules.all_rules() if r["id"].startswith("QC-12.1")]
+    assert len(quebec) == 3
+    assert all("12.1" in r["source"]["citation"] for r in quebec)

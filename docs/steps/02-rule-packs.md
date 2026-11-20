@@ -1,6 +1,6 @@
 # Step 2: Rule packs
 
-**Status:** Built, waiting for Kawtar's legal review · **Model:** Fable, medium
+**Status:** Done. Rules reviewed by Kawtar on Nov 20, 2026 · **Model:** Fable, medium
 
 ## Goal
 Turn Canadian rules into files the app can read, with a source and a plain-language fix for each rule.
@@ -14,7 +14,7 @@ Think of the rule book for the nurse's office: before any check-up, we write dow
 - [x] Agree on the rule format
 - [x] Add a `binding` label to every rule
 - [x] Ontario hiring pack (1 rule)
-- [x] Privacy pack: PIPEDA (4 rules), Quebec Law 25 automated decisions (2 rules), 1 good practice, 1 proposed rule (Bill C-36)
+- [x] Privacy pack: PIPEDA (4 rules), Quebec Law 25 automated decisions (3 rules), 1 good practice, 1 proposed rule (Bill C-36)
 - [x] Federal government pack: Directive on Automated Decision-Making (7 rules)
 - [x] Impact level: short AIA-inspired estimate
 - [x] Human rights: review questions, not pass/fail
@@ -22,15 +22,15 @@ Think of the rule book for the nurse's office: before any check-up, we write dow
 - [x] One follow-up question per fact, in EN and FR
 - [x] 22 new facts added to the registry (32 in total), in three groups
 - [x] New "Rule packs" tab on the screen
-- [x] Tests: every rule is complete, bilingual, and only uses real facts (33 tests in total)
-- [ ] Kawtar reviews every rule against its official source (checklist below)
+- [x] Tests: every rule is complete, bilingual, and only uses real facts (38 tests in total)
+- [x] Kawtar reviews every rule against its official source (checklist below)
 
 ## What was built
 
 | File | What it holds |
 |---|---|
 | `rules/ontario-hiring.yaml` | 1 rule: say in public job postings when AI screens applicants |
-| `rules/privacy.yaml` | 8 rules: PIPEDA, Quebec, generative AI guidance, Bill C-36 |
+| `rules/privacy.yaml` | 9 rules: PIPEDA, Quebec, generative AI guidance, Bill C-36 |
 | `rules/federal-government.yaml` | 7 rules from the Directive on Automated Decision-Making |
 | `rules/questions.yaml` | The follow-up question for each fact, EN and FR |
 | `rules/impact-level.yaml` | The points used to estimate the impact level |
@@ -85,69 +85,80 @@ Think of the rule book for the nurse's office: before any check-up, we write dow
 | `good_practice` | Regulator guidance or a voluntary code | No, shown as good practice |
 | `proposed` | A bill that is not law | No, shown as coming |
 
-## All 16 rules, with source and review status
+## All 17 rules, with source and review result
 
-"Review" means confirm: open the official page, compare it with the rule, and say "matches", "wording is different" or "can't find it".
+Kawtar reviewed the rules against the official texts on Nov 20, 2026. "Result" says what the review found.
 
 ### `rules/ontario-hiring.yaml` (1 rule)
 
-| Rule | What it says | Source | Needs review? |
-|---|---|---|---|
-| ON-ESA-AI-DISCLOSURE | Say in public job postings when AI screens, assesses or selects applicants | [Ontario Employment Standards Act](https://www.ontario.ca/laws/statute/00e41), s. 8.4, and [O. Reg. 476/24](https://www.ontario.ca/laws/regulation/240476). In force Jan 1, 2026 | **Partly.** The rule and date are confirmed. Still to confirm: section 8.4, and the "fewer than 25 employees" exemption wording |
+| Rule | What it says | Type of source | Name of the source | Review result |
+|---|---|---|---|---|
+| ON-ESA-AI-DISCLOSURE | Say in public job postings when AI screens, assesses or selects applicants | Provincial law and its regulation | [Employment Standards Act, 2000](https://www.ontario.ca/laws/statute/00e41) (Ontario), s. 8.4(1), and [Ontario Regulation 476/24](https://www.ontario.ca/laws/regulation/r24476), s. 1 and 2(1). In force Jan 1, 2026 | Confirmed. Exclusions added to the explanation |
 
-### `rules/privacy.yaml` (8 rules)
+### `rules/privacy.yaml` (9 rules)
 
-| Rule | What it says | Source | Needs review? |
-|---|---|---|---|
-| PIPEDA-ACCOUNTABILITY | Name a person responsible for privacy | [PIPEDA](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/), Schedule 1, Principle 1 | No |
-| PIPEDA-CONSENT | Tell people what their information is used for and get consent | PIPEDA, Schedule 1, Principles 2 and 3 | No |
-| PIPEDA-SAFEGUARDS | Protect personal information | PIPEDA, Schedule 1, Principle 7 | No |
-| PIPEDA-OPENNESS | Publish a privacy policy that covers the AI tool | PIPEDA, Schedule 1, Principle 8 | No |
-| QC-12.1-INFORM | Tell the person when a decision is made only by automated processing | [Quebec private sector privacy act](https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1) (P-39.1), s. 12.1. In force Sept 22, 2023 | **Yes** |
-| QC-12.1-HUMAN-REVIEW | Let the person present observations to a staff member who can review the decision | Same act, s. 12.1 | **Yes** |
-| OPC-GENAI-DISCLOSE | Tell people when they are talking to a generative AI tool (good practice) | Privacy commissioners' principles for generative AI (2023), openness principle | **Yes**, including the link |
-| C36-ADM-EXPLANATION | Be ready to explain automated decisions (proposed) | Bill C-36, tabled June 15, 2026, not law. See [LEGISinfo](https://www.parl.ca/legisinfo/en/bills) | **Yes** |
-
-For the four PIPEDA rules, the wording of each principle is confirmed. What was simplified is who PIPEDA covers (checklist point 8).
+| Rule | What it says | Type of source | Name of the source | Review result |
+|---|---|---|---|---|
+| PIPEDA-ACCOUNTABILITY | Name a person responsible for privacy | Federal law | [Personal Information Protection and Electronic Documents Act](https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/p_principle/) (PIPEDA), Schedule 1, Principle 1 | Not reviewed by Kawtar. Wording read on the regulator's page |
+| PIPEDA-CONSENT | Tell people what their information is used for and get consent | Federal law | PIPEDA, Schedule 1, Principles 2 and 3 | Same |
+| PIPEDA-SAFEGUARDS | Protect personal information | Federal law | PIPEDA, Schedule 1, Principle 7 | Same |
+| PIPEDA-OPENNESS | Publish a privacy policy that covers the AI tool | Federal law | PIPEDA, Schedule 1, Principle 8 | Same |
+| QC-12.1-INFORM | Tell the person when a decision is made only by automated processing | Provincial law | [Act respecting the protection of personal information in the private sector](https://www.legisquebec.gouv.qc.ca/en/document/cs/P-39.1) (Quebec, as amended by Law 25), s. 12.1 | Confirmed |
+| QC-12.1-HUMAN-REVIEW | Let the person present observations to a staff member who can review the decision | Provincial law | Same act, s. 12.1 | Confirmed |
+| QC-12.1-EXPLAIN | On request, explain the decision and say the information can be corrected | Provincial law | Same act, s. 12.1, second paragraph | New rule, added after the review |
+| OPC-GENAI-DISCLOSE | Tell people when they are talking to a generative AI tool | Regulator guidance (not binding) | [Principles for responsible, trustworthy and privacy-protective generative AI technologies](https://www.priv.gc.ca/en/privacy-topics/technology/artificial-intelligence/gd_principles_ai/), Principle 4, Dec 7, 2023 | Confirmed |
+| C36-ADM-EXPLANATION | Be ready to explain automated decisions that significantly affect a person | Federal bill (not law) | [Bill C-36](https://www.parl.ca/legisinfo/en/bill/45-1/C-36), Protecting Privacy and Consumer Data Act, s. 2, 62(2)(c), 63(4) to (6), first reading version | Confirmed. Narrowed to decisions with a significant effect |
 
 ### `rules/federal-government.yaml` (7 rules)
 
-All seven come from the [Directive on Automated Decision-Making](https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592) (Treasury Board).
+All seven come from the [Directive on Automated Decision-Making](https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592), a Treasury Board directive under the Policy on Service and Digital. It is mandatory for the federal departments it covers, but it is not a law.
 
-| Rule | What it says | Section | Needs review? |
+| Rule | What it says | Section | Review result |
 |---|---|---|---|
-| DADM-AIA | Complete and publish an Algorithmic Impact Assessment before launch | 6.1.1 | **Yes** |
-| DADM-BIAS-TESTING | Test the data and model for bias before launch | 6.3.1 | **Yes** |
-| DADM-EXPLANATION | Explain how and why the decision was made | 6.2.3, Appendix C | **Yes** |
-| DADM-RECOURSE | Tell people how they can challenge the decision | 6.4.1 | **Yes** |
-| DADM-NOTICE | Give notice that an automated system is involved (level 2 and up) | 6.2.1, Appendix C | **Yes** |
-| DADM-PEER-REVIEW | Independent expert review, published (level 2 and up) | 6.3.6, Appendix C | **Section number only.** The rule itself is confirmed in the federal [Guide to Peer Review](https://www.canada.ca/en/government/system/digital-government/digital-government-innovations/responsible-use-ai/automated-decision-making/guide-peer-review-automated-decision-systems.html) |
-| DADM-HUMAN-DECISION | A person must make the final decision (level 3 and up) | 6.3.11, Appendix C | **Yes** |
+| DADM-AIA | Complete, approve and publish an Algorithmic Impact Assessment before launch | 6.1.1 | Confirmed. "Approve" added |
+| DADM-BIAS-TESTING | Test the data and model for bias before launch | 6.3.1 | Confirmed |
+| DADM-EXPLANATION | Explain how and why the decision was made | 6.2.3, Appendix C | Confirmed |
+| DADM-RECOURSE | Tell people how they can challenge the decision | 6.4.1, 6.4.1.1 | Confirmed |
+| DADM-NOTICE | Give plain-language notice that an automated system is involved (every level) | 6.2.1, 6.2.2, Appendix C | **Corrected.** The rule said level 2 and up. Appendix C requires notice from level I |
+| DADM-PEER-REVIEW | Independent expert review, published (level 2 and up) | 6.3.7, Appendix C | Confirmed. Section number corrected (was 6.3.6) |
+| DADM-HUMAN-DECISION | A person must make the final decision (level 3 and up) | 6.3.13, Appendix C | Confirmed. Section number corrected (was 6.3.11) |
 
-### Summary
+### Summary by type of source
 
-| | Count |
+| Type of source | Rules | Can be "not met"? |
+|---|---|---|
+| Federal law (PIPEDA) | 4 | Yes |
+| Provincial law (Ontario, Quebec) | 4 | Yes |
+| Treasury Board directive | 7 | Yes |
+| Regulator guidance | 1 | No, shown as good practice |
+| Federal bill | 1 | No, shown as coming |
+| **Total** | **17** | |
+
+### What the review found
+
+| Result | Rules |
 |---|---|
-| Rules in total | 16 |
-| Confirmed, no review needed | 4 (the PIPEDA rules) |
-| Partly confirmed, one detail to check | 2 (Ontario, peer review) |
-| Need full review | 10 |
+| Matched as written | 8 |
+| Correct, wording tightened | 3 (Quebec inform, Bill C-36, AIA) |
+| Wrong section number, corrected | 2 (peer review, human decision) |
+| Wrong condition, corrected | 1 (notice applies from level I) |
+| Too broad, narrowed | 1 (Bill C-36) |
+| New rule added | 1 (QC-12.1-EXPLAIN) |
 
-The files label 6 rules `official` and 10 `secondary`. This table is more precise about what is left to check.
+### Parts of the Directive this pack does not check
+Monitoring of outcomes (6.3.2), Gender-based Analysis Plus (6.3.8), employee training (6.3.9), approval to operate (6.3.14), keeping the assessment up to date (6.1.3) and reporting (6.5). The federal pack covers the main requirements, not all of them.
 
 ## Kawtar's review checklist
-The official pages below could not be opened from Claude's session, so these points need your eyes. Each one is a quick lookup.
+Done on Nov 20, 2026, by reading the official pages.
 
-- [ ] **Ontario e-Laws, O. Reg. 476/24:** confirm the exemption wording ("fewer than 25 employees on the day the posting is posted") and that "publicly advertised job posting" excludes internal postings
-- [ ] **Ontario ESA:** confirm the AI disclosure is s. 8.4
-- [ ] **LégisQuébec, P-39.1 s. 12.1:** confirm "exclusively automated", the timing ("not later than when it informs the person of the decision") and the right to submit observations to a staff member who can review
-- [ ] **Directive on Automated Decision-Making (current version on the TBS site):** confirm section numbers 6.1.1, 6.2.1, 6.2.3, 6.3.1, 6.3.6, 6.3.11, 6.4.1
-- [ ] **Directive, Appendix C:** confirm notice and peer review start at level 2, and a human must make the final decision at levels 3 and 4
-- [ ] **Bill C-36 on LEGISinfo:** confirm the current stage and the automated decision provisions
-- [ ] **OPC generative AI principles:** confirm the link and that openness includes telling people they are interacting with generative AI
-- [ ] **PIPEDA scope:** confirm you are comfortable with the simplification (customer information, or federally regulated business; not in QC, BC, AB)
-
-When a point is confirmed, change that rule's `verification.level` to `official`.
+- [x] **Ontario e-Laws, O. Reg. 476/24:** exemption wording and exclusion of internal postings confirmed (s. 1 and s. 2(1))
+- [x] **Ontario ESA:** the AI disclosure is s. 8.4(1)
+- [x] **LégisQuébec, P-39.1 s. 12.1:** "exclusively automated", the timing and the right to submit observations confirmed. In-force date still from secondary sources
+- [x] **Directive on Automated Decision-Making:** section numbers checked. Two were wrong and are corrected (6.3.7 and 6.3.13)
+- [x] **Directive, Appendix C:** peer review starts at level 2, a human makes the final decision at levels 3 and 4. Notice starts at level I, which corrected the rule
+- [x] **Bill C-36:** automated decision provisions confirmed in the bill text. Stage shown on LEGISinfo
+- [x] **OPC generative AI principles:** link and wording confirmed
+- [ ] **PIPEDA scope:** still to confirm that the simplification is acceptable (customer information, or federally regulated business; not in QC, BC, AB)
 
 ## Things worth understanding
 
