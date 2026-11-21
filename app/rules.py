@@ -26,14 +26,22 @@ VERIFICATION_LEVELS = ["official", "secondary"]
 COMPUTED_FACTS = {"impact_level"}
 
 
+_cache = {}
+
+
 def _read(name):
-    return yaml.safe_load((RULES_FOLDER / name).read_text(encoding="utf-8"))
+    """Read one YAML file. The result is remembered until the file changes on disk."""
+    path = RULES_FOLDER / name
+    stamp = path.stat().st_mtime
+    if _cache.get(name, (None, None))[0] != stamp:
+        _cache[name] = (stamp, yaml.safe_load(path.read_text(encoding="utf-8")))
+    return _cache[name][1]
 
 
 def load_packs():
     """Read every rule pack, sorted by file name."""
-    files = sorted(f for f in RULES_FOLDER.glob("*.yaml") if f.name not in SUPPORT_FILES)
-    return [yaml.safe_load(f.read_text(encoding="utf-8")) for f in files]
+    files = sorted(f.name for f in RULES_FOLDER.glob("*.yaml") if f.name not in SUPPORT_FILES)
+    return [_read(name) for name in files]
 
 
 def all_rules():

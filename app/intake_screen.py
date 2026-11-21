@@ -14,7 +14,7 @@ draft answers are kept in st.session_state between clicks.
 
 import streamlit as st
 
-from app import audit, followup, impact, model, registry
+from app import audit, followup, impact, model, registry, results_view
 from app.i18n import t
 
 STAGES = ["describe", "confirm", "questions", "done"]
@@ -81,8 +81,8 @@ def render(lang, systems):
         st.info(t("mode_model" if model.has_key() else "mode_demo", lang))
 
         st.caption(t("examples", lang))
-        columns = st.columns(3)
-        for column, example in zip(columns, model.load_demo()):
+        examples = model.load_demo()
+        for column, example in zip(st.columns(len(examples)), examples):
             if column.button(example["name"], key=f"intake_example_{example['id']}"):
                 st.session_state.intake_text = example["description"][lang]
 
@@ -203,26 +203,16 @@ def render(lang, systems):
         st.subheader(f'{t("done_title", lang)}: {system["name"]}')
         st.success(t("done_saved", lang))
 
-        placed = followup.rules_that_apply(system)
-        columns = st.columns(4)
-        columns[0].metric(t("impact_level", lang), _impact_text(system, lang), help=t("impact_note", lang))
-        columns[1].metric(t("done_applies", lang), len(placed["applies"]))
-        columns[2].metric(t("done_not_applicable", lang), len(placed["not_applicable"]))
-        columns[3].metric(t("done_unknown", lang), len(placed["unknown"]))
+        st.metric(t("impact_level", lang), _impact_text(system, lang), help=t("impact_note", lang))
+        st.markdown(f'**{t("results_title", lang)}**')
+        check = results_view.render(system, lang, key="intake_results")
 
-        for key in ("applies", "unknown"):
-            if placed[key]:
-                st.markdown(f'**{t(f"done_{key}", lang)}**')
-                for rule in placed[key]:
-                    st.markdown(f'- {rule["title"][lang]}  ·  {t("binding_" + rule["binding"], lang)}')
+        # Write the check in the audit log, once.
+        if "intake_check_logged" not in st.session_state:
+            audit.log_action("checker", "check_run", system["id"], {"counts": check["counts"],
+                                                                     "impact_level": check["impact"]["level"]})
+            st.session_state.intake_check_logged = True
 
-        still = [q for q in followup.questions_to_ask(system)]
-        if still:
-            st.markdown(f'**{t("done_still_unknown", lang)}**')
-            for q in still:
-                st.markdown(f'- {t("field_" + q["fact"], lang)}')
-
-        st.info(t("done_next", lang))
         if st.button(t("new_again", lang)):
             _reset()
             st.rerun()

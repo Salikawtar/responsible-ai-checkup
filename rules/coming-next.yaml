@@ -5,6 +5,9 @@ coming_next:
   - id: privacy-act
     name: {en: "Privacy Act (federal government)", fr: "Loi sur la protection des renseignements personnels (gouvernement fédéral)"}
     relevant_if: {org_type: federal_government}
+  - id: quebec-privacy-general
+    name: {en: "Quebec private-sector privacy law, general duties (consent, security, person in charge)", fr: "Loi québécoise sur la protection des renseignements personnels dans le secteur privé, obligations générales (consentement, sécurité, responsable)"}
+    relevant_if: {province: QC, org_type: private_business}
   - id: bc-ab-privacy
     name: {en: "British Columbia and Alberta private-sector privacy laws", fr: "Lois sur la protection des renseignements personnels du secteur privé (Colombie-Britannique et Alberta)"}
     relevant_if: {province: {in: [BC, AB]}}

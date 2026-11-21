@@ -1,6 +1,6 @@
 # Step 3: Intake and follow-up questions
 
-**Status:** Built, waiting for Kawtar to try it · **Model:** Fable, medium
+**Status:** Done. Tested by Kawtar with a real model on Nov 21, 2026 · **Model:** Fable, medium
 
 ## Goal
 Let someone describe an AI tool in plain words, turn the description into facts, and ask only the questions that are still needed.
@@ -20,8 +20,8 @@ Think of the nurse at the start of a check-up: she listens to what you say, writ
 - [x] Save the new system to the registry and write the intake in the audit log
 - [x] `.env.example` and a privacy notice on the description box
 - [x] Tests: 28 new ones, 66 in total
-- [ ] Kawtar tries the three examples in demo mode
-- [ ] Kawtar adds an OpenRouter key and tries her own description (the live model call was only tested with a fake model, see below)
+- [x] Kawtar tries the examples in demo mode
+- [x] Kawtar adds an OpenRouter key and tries her own description (LoanQuick: facts, questions and summary all correct)
 
 ## How it works: four fixed stages
 
@@ -91,7 +91,7 @@ The Ontario rule had `province: ON` without quotes. In YAML, an unquoted ON mean
 
 ## What was tested, and what was not
 - Tested: the three examples in EN and FR through the full screen flow, question selection, validation of model answers, error messages.
-- Not tested with a real model: the live call to OpenRouter. It was tested with a fake model that returns canned answers, because the build environment has no key. The first real description you type is the real test.
+- The live call to OpenRouter could not be tested while building (no key in the build environment). Kawtar tested it on Nov 21, 2026 with a new description, LoanQuick. The model found the right facts, labelled its guesses, and did not invent a number of employees.
 
 ## Easy to confuse
 - **Round 1 vs round 2:** round 1 decides whether a rule is about you. Round 2 asks whether you met it.

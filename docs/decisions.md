@@ -108,3 +108,12 @@ Each entry says what we decided and why. Newest at the bottom.
 ## D25. Questions are asked in two rounds (Nov 20, 2026)
 - Round 1 asks what decides whether a rule applies. Round 2 asks what the applicable rules require.
 - Why: nobody is asked whether they did something a rule requires before we know the rule is about them.
+
+## D26. How a "no" is shown depends on the rule's weight (Nov 21, 2026)
+- Law or mandatory policy: not met. Good practice: suggested. Proposed bill: coming, get ready (and "ready for it" when already done).
+- Why: the same missing safeguard can be a legal failure, a recommendation, or something to prepare for. Showing them the same way would mislead.
+
+## D27. LoanQuick is a fourth example (Nov 21, 2026)
+- A Quebec credit union tool that approves or refuses loans automatically. It came from Kawtar's first test with a real model.
+- Why: it gives 1 met, 2 not met and 1 coming, which shows more of the report than HireFast alone, and it shows Quebec's rules.
+- The first test also showed a gap: Quebec's general privacy duties are not checked. The not-checked list now says so.
