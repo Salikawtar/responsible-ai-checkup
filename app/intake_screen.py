@@ -14,7 +14,7 @@ draft answers are kept in st.session_state between clicks.
 
 import streamlit as st
 
-from app import audit, followup, impact, model, registry, report_view
+from app import audit, followup, impact, model, registry, report_view, review
 from app.i18n import t
 
 STAGES = ["describe", "confirm", "questions", "done"]
@@ -191,13 +191,16 @@ def render(lang, systems):
                 "from_answers": sources.count("answer"),
                 "questions_asked": len(st.session_state.intake_asked),
             })
+            # Remember what the rules look like now, so a later rule change can be noticed.
+            review.take_snapshot(system)
+            registry.save_registry(systems)
             st.session_state.intake_saved_id = system["id"]
 
         system = registry.get_system(systems, st.session_state.intake_saved_id)
         st.subheader(f'{t("done_title", lang)}: {system["name"]}')
         st.success(t("done_saved", lang))
 
-        data = report_view.render(system, lang, key="intake_results")
+        data = report_view.render(system, lang, key="intake_results", systems=systems)
         check = data["check"]
 
         # Write the check in the audit log, once.

@@ -9,9 +9,9 @@ Demo target: end of November 2026 (AI Ladies Lounge Build Lab).
 | 2 | [Rule packs](steps/02-rule-packs.md) | Done, reviewed | Fable, medium |
 | 3 | [Intake and follow-up questions](steps/03-intake-followups.md) | Done, tested with a real model | Fable, medium |
 | 4 | [Checker](steps/04-checker.md) | Done | Fable, medium |
-| 5 | [Report card](steps/05-report-card.md) | Built, waiting for a try | Fable, medium |
-| 6 | [Reviewer and audit log](steps/06-reviewer.md) | Next | Opus, medium |
-| 7 | [PDF export](steps/07-pdf.md) | Not started | Opus, medium |
+| 5 | [Report card](steps/05-report-card.md) | Done | Fable, medium |
+| 6 | [Reviewer and audit log](steps/06-reviewer.md) | Built, waiting for a try | Fable, medium |
+| 7 | [PDF export](steps/07-pdf.md) | Next | Opus, medium |
 | 8 | [Ship it](steps/08-ship.md) | Not started | Opus, medium |
 
 ## How every step works
