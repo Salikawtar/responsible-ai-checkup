@@ -126,7 +126,7 @@ def unknown_facts(system):
     return [f for f in FIELDS if system.get(f) is None]
 
 
-def add_system(systems, name, description, facts, sources):
+def add_system(systems, name, description, facts, sources, quotes=None):
     """Add a new system card built from an intake. Returns the new card.
 
     `sources` says where each fact came from: "description", "guessed" or "answer".
@@ -141,5 +141,6 @@ def add_system(systems, name, description, facts, sources):
     for field in FIELDS:
         system[field] = facts.get(field)
     system["sources"] = dict(sources)
+    system["quotes"] = dict(quotes or {})     # the words from the description that support a fact
     systems.append(system)
     return system

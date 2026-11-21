@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import streamlit as st
 
-from app import audit, impact, intake_screen, registry, results_view, rules
+from app import audit, impact, intake_screen, registry, report_view, rules
 from app.i18n import LANGUAGES, t
 
 st.set_page_config(page_title="Responsible AI Check-up", page_icon="✅", layout="wide")
@@ -69,9 +69,9 @@ with tab_systems:
             rows = [{t("field", lang): t(f"field_{f}", lang), "": show_value(system.get(f))} for f in fields]
             st.table(rows)
 
-    # Check this system against the rules.
-    with st.expander(t("run_check", lang)):
-        results_view.render(system, lang, key=f"systems_{chosen}")
+    # The report card for this system.
+    if st.toggle(t("run_check", lang), key=f"report_{chosen}"):
+        report_view.render(system, lang, key=f"systems_{chosen}")
 
     # Changing a fact: the change is saved AND written to the audit log.
     with st.expander(t("edit_fact", lang)):

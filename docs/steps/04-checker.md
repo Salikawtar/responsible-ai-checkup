@@ -1,6 +1,6 @@
 # Step 4: Checker
 
-**Status:** Built, waiting for Kawtar to try it · **Model:** Fable, medium
+**Status:** Done. Tried by Kawtar on Nov 21, 2026 · **Model:** Fable, medium
 
 ## Goal
 Apply each rule to a tool's facts and give a result, with the evidence behind it.
@@ -22,7 +22,7 @@ Think of the nurse comparing your answers with the rule book: for each line she 
 - [x] LoanQuick added as a fourth example (Quebec, automated loans)
 - [x] "Quebec privacy law, general duties" added to the not-checked list
 - [x] Tests: 19 new ones, 85 in total
-- [ ] Kawtar tries the four examples
+- [x] Kawtar tries it (LoanQuick gave the expected results)
 
 ## The two questions, in order
 
@@ -82,8 +82,8 @@ Only the first two can ever show "not met". A test checks this for every rule.
 - `changes_from_answers(system)` runs the check twice, once with the facts from the description only and once with the answers, and lists which results the answers settled.
 - No AI is used anywhere in this file.
 
-### `app/results_view.py`
-A simple list: counts at the top, then one row per rule, what needs attention first. Rules that do not apply are hidden unless you tick a box. The full report card is step 5.
+### The screen
+Step 4 showed the results as a simple list. Step 5 replaced it with the report card (`app/report.py` and `app/report_view.py`).
 
 ## Test-first, in practice
 `tests/test_checker.py` was written before `checker.py`. Each test describes a tool and the result the report must show, for example "a small employer is not applicable, not failed". The checker was then written until all 19 passed.

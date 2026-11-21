@@ -117,3 +117,13 @@ Each entry says what we decided and why. Newest at the bottom.
 - A Quebec credit union tool that approves or refuses loans automatically. It came from Kawtar's first test with a real model.
 - Why: it gives 1 met, 2 not met and 1 coming, which shows more of the report than HireFast alone, and it shows Quebec's rules.
 - The first test also showed a gap: Quebec's general privacy duties are not checked. The not-checked list now says so.
+
+## D28. No AI writes the report (Nov 21, 2026)
+- Explanations come from the rule files and the summary from a template. This changes D22, which planned for the model to draft explanations.
+- Why: the same check gives the same report, word for word, and nothing in it can be invented.
+- Honest limit: the wording is not tailored to each tool.
+- The AI model now has one job in the whole app: reading the description.
+
+## D29. Report content is built separately from the screen (Nov 21, 2026)
+- `report.py` builds the content as plain data. `report_view.py` draws it. The PDF in step 7 will reuse the same content.
+- Why: the screen and the PDF can never disagree, and the content can be tested without a screen.
