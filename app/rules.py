@@ -5,6 +5,8 @@ Here we only read the rules and refuse any rule that is incomplete, so a typo
 in a YAML file is caught by a test and not during the demo.
 """
 
+import hashlib
+import json
 from pathlib import Path
 
 import yaml
@@ -44,13 +46,58 @@ def load_packs():
     return [_read(name) for name in files]
 
 
+# ---- "What if" simulations (for the demo) ----------------------------------
+# A simulation changes a rule in memory only. The files on disk are untouched.
+# It exists to show the "a rule changed" alert without waiting for Parliament.
+SIMULATIONS = {
+    "c36_law": {
+        "rule": "C36-ADM-EXPLANATION",
+        "binding": "law",
+        "in_force": "2027-01-01",
+    },
+}
+_simulation = None
+
+
+def set_simulation(name):
+    """Switch a simulation on (by name) or off (None)."""
+    global _simulation
+    _simulation = name if name in SIMULATIONS else None
+
+
+def active_simulation():
+    return _simulation
+
+
 def all_rules():
     """One flat list of rules. Each rule remembers which pack it came from."""
     rules = []
     for pack in load_packs():
         for rule in pack["rules"]:
-            rules.append({**rule, "pack": pack["pack"]})
+            rule = {**rule, "pack": pack["pack"]}
+            change = SIMULATIONS.get(_simulation)
+            if change and rule["id"] == change["rule"]:
+                rule["binding"] = change["binding"]
+                rule["source"] = {**rule["source"], "in_force": change["in_force"]}
+            rules.append(rule)
     return rules
+
+
+def fingerprint(rule):
+    """A short code that changes whenever the meaning of a rule changes.
+
+    It covers what decides a result: the weight of the rule, when it applies,
+    what it requires, and when it came into force. Rewording the explanation
+    does not change it.
+    """
+    core = {
+        "binding": rule["binding"],
+        "applies_if": rule["applies_if"],
+        "applies_if_any": rule.get("applies_if_any"),
+        "requirement": rule["requirement"],
+        "in_force": str(rule["source"].get("in_force")),
+    }
+    return hashlib.sha1(json.dumps(core, sort_keys=True, default=str).encode()).hexdigest()[:12]
 
 
 def load_questions():

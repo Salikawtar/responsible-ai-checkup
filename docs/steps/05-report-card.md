@@ -1,6 +1,6 @@
 # Step 5: Report card
 
-**Status:** Built, waiting for Kawtar to try it · **Model:** Fable, medium
+**Status:** Done · **Model:** Fable, medium
 
 ## Goal
 Show the checker's results as a report card a non-technical person can read: what needs attention, why, on what evidence, and what to do.
@@ -22,7 +22,7 @@ Think of the sheet the nurse hands you at the end: the important things first, e
 - [x] EN and FR
 - [x] The report content is built separately from the screen, so the PDF (step 7) will show the same thing
 - [x] Tests: 14 new ones, 99 in total
-- [ ] Kawtar tries it on the four examples
+- [x] Merged by Kawtar on Nov 21, 2026
 
 ## How the report is organized
 

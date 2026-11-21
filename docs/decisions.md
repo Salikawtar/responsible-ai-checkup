@@ -127,3 +127,17 @@ Each entry says what we decided and why. Newest at the bottom.
 ## D29. Report content is built separately from the screen (Nov 21, 2026)
 - `report.py` builds the content as plain data. `report_view.py` draws it. The PDF in step 7 will reuse the same content.
 - Why: the screen and the PDF can never disagree, and the content can be tested without a screen.
+
+## D30. Three reviewer decisions, and limits on the reviewer (Nov 21, 2026)
+- Accept, change, set aside. Changing or setting aside needs a comment. The checker's original result is always kept.
+- A reviewer can only pick results that fit the rule's weight: a bill or a good practice cannot be marked "not met".
+- Why: the person has the last word, but every override must be explainable, and the difference between a law and a bill must hold even against a person.
+
+## D31. Reviews and sign-offs expire (Nov 21, 2026)
+- A review stops counting when the result or the rule changes after it was made. A sign-off holds only while every review behind it is valid.
+- Why: a signature on an out-of-date finding is worse than no signature.
+
+## D32. A "what if" switch for the rule-changed alert (Nov 21, 2026)
+- The sidebar can treat Bill C-36 as law, in memory only, to show the alert.
+- Why: the alert cannot be shown otherwise without editing rule files in front of an audience.
+- Honest limit: the switch is shared by all users of the running app. It is a demo aid, not a feature for real use.

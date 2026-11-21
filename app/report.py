@@ -15,7 +15,7 @@ template, so the same check always produces the same report.
 
 from datetime import date
 
-from app import checker, registry, rules
+from app import checker, registry, review, rules
 from app.i18n import t
 
 # The report is read top to bottom: what needs attention comes first.
@@ -24,6 +24,7 @@ GROUPS = [
     ("unknown", ["unable"]),
     ("ahead", ["coming", "suggested"]),
     ("good", ["met", "ready"]),
+    ("set_aside", ["set_aside"]),
     ("not_applicable", ["not_applicable"]),
 ]
 
@@ -78,11 +79,21 @@ def _card(finding, system, lang, pack_dates, questions):
         for item in finding["ruled_out_by"]
     ]
 
+    # The reviewer has the final word: the card shows the result after their decision.
+    checker_status = status
+    status = review.effective_status(system, finding)
+    made = review.fresh_review(system, finding)
+
     return {
         "id": rule["id"],
         "title": rule["title"][lang],
         "status": status,
         "status_label": t(f"status_{status}", lang),
+        "checker_status": checker_status,
+        "checker_status_label": t(f"status_{checker_status}", lang),
+        "review": made and {**made, "decision_label": t(f'decision_{made["decision"]}', lang)},
+        "review_stale": review.has_stale_review(system, finding),
+        "allowed_results": [r for r in review.ALLOWED_RESULTS[rule["binding"]] if r != checker_status],
         "binding": rule["binding"],
         "binding_label": t(f'binding_{rule["binding"]}', lang),
         "explain": rule["explain"][lang],
@@ -116,7 +127,7 @@ def _summary(name, counts, lang):
     if applies == 0:
         return t("summary_none", lang).format(name=name)
     parts = [f'{counts[status]} {t("summary_" + status, lang)}'
-             for status in ("not_met", "partly_met", "unable", "coming", "suggested", "met", "ready") if status in counts]
+             for status in ("not_met", "partly_met", "unable", "coming", "suggested", "met", "ready", "set_aside") if status in counts]
     return t("summary_main", lang).format(name=name, applies=applies, parts=", ".join(parts))
 
 
@@ -134,14 +145,30 @@ def build_report(system, lang):
             groups.append({"key": key, "title": t(f"group_title_{key}", lang), "cards": members})
 
     order = [status for _, statuses in GROUPS for status in statuses]
+    counts = {}
+    for card in cards:
+        counts[card["status"]] = counts.get(card["status"], 0) + 1
+
+    changes = [{
+        "title": change["rule"]["title"][lang], "kind": change["kind"],
+        "old_binding": change["old_binding"] and t(f'binding_{change["old_binding"]}', lang),
+        "new_binding": t(f'binding_{change["new_binding"]}', lang),
+        "old_status": change["old_status"] and t(f'status_{change["old_status"]}', lang),
+        "new_status": t(f'status_{change["new_status"]}', lang),
+    } for change in review.rule_changes(system)]
+
     return {
+        "progress": review.progress(system, check["findings"]),
+        "signed_off": system.get("signed_off") if review.is_signed_off(system, check["findings"]) else None,
+        "rule_changes": changes,
+        "last_check": (system.get("last_check") or {}).get("when"),
         "name": system["name"],
         "description": (system.get("description") or {}).get(lang, ""),
         "date": date.today().isoformat(),
-        "summary": _summary(system["name"], check["counts"], lang),
+        "summary": _summary(system["name"], counts, lang),
         "impact": {"text": _impact_text(system, check["impact"], lang), "note": t("impact_note", lang),
                    "level": check["impact"]["level"]},
-        "counts": [{"status": s, "label": t(f"status_{s}", lang), "n": check["counts"][s]} for s in order if s in check["counts"]],
+        "counts": [{"status": s, "label": t(f"status_{s}", lang), "n": counts[s]} for s in order if s in counts],
         "groups": groups,
         "settled": len(checker.changes_from_answers(system)),
         "not_checked": [item["name"][lang] for item in check["coverage"]["not_checked"]],

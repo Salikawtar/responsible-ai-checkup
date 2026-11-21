@@ -4,7 +4,7 @@ A check-up for your AI project. Describe your AI tool in plain words, answer a f
 
 Built for the AI Ladies Lounge Build Lab 2026.
 
-> Status: steps 0 to 5 of 8 built (foundation, rule packs, intake and follow-up questions, checker, report card). The reviewer screen comes next. Not legal advice.
+> Status: steps 0 to 6 of 8 built (foundation, rule packs, intake and follow-up questions, checker, report card, human review). The PDF export comes next. Not legal advice.
 
 ## Project structure
 

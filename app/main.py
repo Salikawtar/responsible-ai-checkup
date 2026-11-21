@@ -8,13 +8,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import streamlit as st
 
-from app import audit, impact, intake_screen, registry, report_view, rules
+from app import audit, impact, intake_screen, registry, report_view, review, rules
 from app.i18n import LANGUAGES, t
 
 st.set_page_config(page_title="Responsible AI Check-up", page_icon="✅", layout="wide")
 
 # ---- Language switch -------------------------------------------------------
 lang = st.sidebar.radio("Language / Langue", LANGUAGES, format_func=lambda x: x.upper(), horizontal=True)
+
+# ---- Demo: "what if a rule changed?" ----------------------------------------
+# Changes one rule in memory only, to show the "a rule changed" alert.
+st.sidebar.divider()
+st.sidebar.caption(t("sim_title", lang))
+rules.set_simulation("c36_law" if st.sidebar.toggle(t("sim_c36", lang), key="sim_c36") else None)
+if rules.active_simulation():
+    st.sidebar.info(t("sim_on", lang))
 
 st.title(t("title", lang))
 st.caption(t("tagline", lang))
@@ -43,6 +51,11 @@ with tab_new:
 
 # ---- Systems tab -----------------------------------------------------------
 with tab_systems:
+    # Systems whose last check is out of date because a rule changed since.
+    outdated = [s["name"] for s in systems if review.rule_changes(s)]
+    if outdated:
+        st.warning(f'**{t("alert_systems", lang)}:** {", ".join(outdated)}')
+
     names = {s["id"]: s["name"] for s in systems}
     chosen = st.selectbox(t("pick_system", lang), list(names), format_func=names.get)
     system = registry.get_system(systems, chosen)
@@ -69,9 +82,16 @@ with tab_systems:
             rows = [{t("field", lang): t(f"field_{f}", lang), "": show_value(system.get(f))} for f in fields]
             st.table(rows)
 
-    # The report card for this system.
+    # The report card for this system, with the reviewer's controls.
     if st.toggle(t("run_check", lang), key=f"report_{chosen}"):
-        report_view.render(system, lang, key=f"systems_{chosen}")
+        if not system.get("last_check"):
+            # Remember what the rules look like now, so a later rule change can be noticed.
+            if st.button(t("record_check", lang), key=f"record_{chosen}", help=t("record_check_help", lang)):
+                review.take_snapshot(system)
+                registry.save_registry(systems)
+                audit.log_action("system", "check_recorded", chosen, {})
+                st.rerun()
+        report_view.render(system, lang, key=f"systems_{chosen}", systems=systems)
 
     # Changing a fact: the change is saved AND written to the audit log.
     with st.expander(t("edit_fact", lang)):
