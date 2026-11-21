@@ -1,0 +1,192 @@
+[
+  {
+    "id": "hirefast",
+    "name": "HireFast",
+    "description": {
+      "en": "HireFast reads résumés and ranks job applicants from best to worst so our recruiters only look at the top 20. We are a retail chain in Ontario.",
+      "fr": "HireFast lit les CV et classe les candidats du meilleur au moins bon pour que nos recruteurs ne regardent que les 20 premiers. Nous sommes une chaîne de magasins en Ontario."
+    },
+    "facts": {
+      "sector": {
+        "value": "employment",
+        "source": "description",
+        "quote": "ranks job applicants"
+      },
+      "province": {
+        "value": "ON",
+        "source": "description",
+        "quote": "a retail chain in Ontario"
+      },
+      "decides_about_people": {
+        "value": true,
+        "source": "description",
+        "quote": "ranks job applicants from best to worst"
+      },
+      "whose_info": {
+        "value": "job_applicants",
+        "source": "description",
+        "quote": "reads résumés"
+      },
+      "org_type": {
+        "value": "private_business",
+        "source": "guessed",
+        "quote": ""
+      },
+      "federally_regulated": {
+        "value": false,
+        "source": "guessed",
+        "quote": ""
+      },
+      "uses_personal_info": {
+        "value": true,
+        "source": "guessed",
+        "quote": ""
+      },
+      "is_generative": {
+        "value": false,
+        "source": "guessed",
+        "quote": ""
+      },
+      "talks_to_public": {
+        "value": false,
+        "source": "guessed",
+        "quote": ""
+      },
+      "affects_rights_or_money": {
+        "value": true,
+        "source": "guessed",
+        "quote": ""
+      },
+      "data_sensitivity": {
+        "value": "personal",
+        "source": "guessed",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "id": "askmaple",
+    "name": "AskMaple",
+    "description": {
+      "en": "AskMaple is a chatbot on our home goods store's website. It answers customers' questions about products, orders and returns. We are a business with about 120 employees in Ontario.",
+      "fr": "AskMaple est un agent conversationnel sur le site Web de notre magasin d'articles de maison. Il répond aux questions des clients sur les produits, les commandes et les retours. Nous sommes une entreprise d'environ 120 employés en Ontario."
+    },
+    "facts": {
+      "sector": {
+        "value": "retail",
+        "source": "description",
+        "quote": "home goods store"
+      },
+      "org_type": {
+        "value": "private_business",
+        "source": "description",
+        "quote": "We are a business"
+      },
+      "province": {
+        "value": "ON",
+        "source": "description",
+        "quote": "in Ontario"
+      },
+      "employee_count": {
+        "value": 120,
+        "source": "description",
+        "quote": "about 120 employees"
+      },
+      "talks_to_public": {
+        "value": true,
+        "source": "description",
+        "quote": "answers customers' questions"
+      },
+      "whose_info": {
+        "value": "customers",
+        "source": "description",
+        "quote": "customers' questions about products, orders and returns"
+      },
+      "is_generative": {
+        "value": true,
+        "source": "guessed",
+        "quote": ""
+      },
+      "decides_about_people": {
+        "value": false,
+        "source": "guessed",
+        "quote": ""
+      },
+      "uses_personal_info": {
+        "value": true,
+        "source": "guessed",
+        "quote": ""
+      },
+      "federally_regulated": {
+        "value": false,
+        "source": "guessed",
+        "quote": ""
+      },
+      "affects_rights_or_money": {
+        "value": false,
+        "source": "guessed",
+        "quote": ""
+      }
+    }
+  },
+  {
+    "id": "benefitcheck",
+    "name": "BenefitCheck",
+    "description": {
+      "en": "BenefitCheck pre-screens applications for a federal benefit program. It flags which applications look eligible, and an officer reviews each one before the final decision.",
+      "fr": "BenefitCheck présélectionne les demandes d'un programme de prestations fédéral. Il signale les demandes qui semblent admissibles, et un agent examine chacune avant la décision finale."
+    },
+    "facts": {
+      "org_type": {
+        "value": "federal_government",
+        "source": "description",
+        "quote": "a federal benefit program"
+      },
+      "decides_about_people": {
+        "value": true,
+        "source": "description",
+        "quote": "flags which applications look eligible"
+      },
+      "fully_automated": {
+        "value": false,
+        "source": "description",
+        "quote": "an officer reviews each one before the final decision"
+      },
+      "human_makes_final_decision": {
+        "value": true,
+        "source": "description",
+        "quote": "an officer reviews each one before the final decision"
+      },
+      "sector": {
+        "value": "public_services",
+        "source": "guessed",
+        "quote": ""
+      },
+      "whose_info": {
+        "value": "public",
+        "source": "guessed",
+        "quote": ""
+      },
+      "uses_personal_info": {
+        "value": true,
+        "source": "guessed",
+        "quote": ""
+      },
+      "affects_rights_or_money": {
+        "value": true,
+        "source": "guessed",
+        "quote": ""
+      },
+      "is_generative": {
+        "value": false,
+        "source": "guessed",
+        "quote": ""
+      },
+      "talks_to_public": {
+        "value": false,
+        "source": "guessed",
+        "quote": ""
+      }
+    }
+  }
+]

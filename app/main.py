@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import streamlit as st
 
-from app import audit, impact, registry, rules
+from app import audit, impact, intake_screen, registry, rules
 from app.i18n import LANGUAGES, t
 
 st.set_page_config(page_title="Responsible AI Check-up", page_icon="✅", layout="wide")
@@ -33,7 +33,13 @@ def show_value(value):
     return str(value)
 
 
-tab_systems, tab_rules, tab_audit = st.tabs([t("tab_systems", lang), t("tab_rules", lang), t("tab_audit", lang)])
+tab_new, tab_systems, tab_rules, tab_audit = st.tabs(
+    [t("tab_new", lang), t("tab_systems", lang), t("tab_rules", lang), t("tab_audit", lang)]
+)
+
+# ---- New check-up tab ------------------------------------------------------
+with tab_new:
+    intake_screen.render(lang, systems)
 
 # ---- Systems tab -----------------------------------------------------------
 with tab_systems:

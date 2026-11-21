@@ -23,3 +23,9 @@
 | Impact level | An estimate of how much is at stake, inspired by the federal AIA | Official AIA level |
 | applies_if | The conditions that make a rule relevant | requirement |
 | requirement | What must be true to pass a rule that applies | applies_if |
+| API key | A secret code that lets the app use a paid AI model. Kept in `.env`, never uploaded | Password |
+| Demo mode | The app runs without a key, using saved answers for three examples | Model mode |
+| Prompt | The instructions sent to the AI model | Description |
+| Provenance | Where a fact came from: description, guessed, or answer | Evidence |
+| Workflow | Fixed steps where the model does one job | Agent |
+| Agent | An AI that chooses its own next steps and tools | Workflow |

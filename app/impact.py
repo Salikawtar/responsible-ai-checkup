@@ -40,3 +40,8 @@ def estimate(system):
     else:
         label = {1: "low", 2: "medium", 3: "high", 4: "high"}[level]
     return {"level": level, "percent": percent, "missing": [], "label": label}
+
+
+def factor_names():
+    """The facts the impact level is built from."""
+    return [factor["fact"] for factor in load_impact_config()["factors"]]

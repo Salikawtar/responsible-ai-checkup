@@ -28,7 +28,7 @@ rules:
         Reviewed by Kawtar on e-Laws, Nov 20, 2026 (regulation current to Nov 17, 2026, no amendments).
         ESA s. 8.4(1) and O. Reg. 476/24 s. 1 and s. 2(1) match this rule.
     applies_if:
-      province: ON
+      province: "ON"   # quotes matter: without them YAML reads ON as "true"
       sector: employment
       advertises_jobs_publicly: true
       employee_count: ">= 25"

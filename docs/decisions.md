@@ -90,3 +90,21 @@ Each entry says what we decided and why. Newest at the bottom.
 
 ## D21. Keep the one proposed rule (Nov 20, 2026)
 - Bill C-36 is not law, so its rule has no legal weight. It stays because it shows the "proposed" label and feeds the "rule changed" alert, and it can never count against a tool.
+
+## D22. A fixed workflow, not an agent (Nov 20, 2026)
+- The AI model does two jobs only: read the description (step 3) and draft explanations (later). The steps are fixed and the rules decide.
+- Why: a compliance tool must give the same answer for the same facts and be able to explain it.
+- Honest limit: the project does not carry the word "agent". An agent element (the model choosing follow-up questions) was considered and left out.
+
+## D23. A count at the top of the report, not an overall score (Nov 20, 2026)
+- The report shows results rule by rule, with a simple count (met, not met, can't tell).
+- Why: a single score hides what matters. A tool could score 90% and still break the one law that applies to it.
+
+## D24. OpenRouter for the model, plus a demo mode (Nov 20, 2026)
+- The app calls a model through OpenRouter, with the key in `.env`. The model is one setting (`CHECKUP_MODEL`), a small one by default.
+- Without a key, the three example descriptions use saved answers.
+- Why: one key gives access to many models, and demo mode is a safety net if the key or the internet fails during the demo.
+
+## D25. Questions are asked in two rounds (Nov 20, 2026)
+- Round 1 asks what decides whether a rule applies. Round 2 asks what the applicable rules require.
+- Why: nobody is asked whether they did something a rule requires before we know the rule is about them.
