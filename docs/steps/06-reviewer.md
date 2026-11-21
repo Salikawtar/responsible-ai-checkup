@@ -1,6 +1,6 @@
 # Step 6: Reviewer and "a rule changed" alert
 
-**Status:** Built, waiting for Kawtar to try it · **Model:** Fable, medium
+**Status:** Done · **Model:** Fable, medium
 
 ## Goal
 Give a person the final word on every finding, record each decision, and warn when a rule changes after a system was checked.
@@ -21,7 +21,7 @@ Think of the doctor who reads the nurse's sheet, corrects what needs correcting,
 - [x] "A rule changed" alert, with what it does to the result, and a "Re-check and update" button
 - [x] A "what if Bill C-36 becomes law" switch to show the alert in the demo
 - [x] Tests: 17 new ones, 116 in total
-- [ ] Kawtar tries it
+- [x] Merged by Kawtar on Nov 21, 2026
 
 ## The three decisions
 

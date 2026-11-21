@@ -211,5 +211,10 @@
   "sim_on": "Simulation on: Bill C-36 is treated as a law in force. Nothing is changed in the rule files.",
   "record_check": "Record this check",
   "record_check_help": "Saves what the rules look like now, so the app can tell you later if a rule changes.",
-  "check_recorded": "Check recorded."
+  "check_recorded": "Check recorded.",
+  "pdf_footer": "A helper, not legal advice",
+  "pdf_page": "Page",
+  "pdf_not_signed": "Not signed off yet.",
+  "pdf_download": "Download the report (PDF)",
+  "pdf_help": "The same report as on screen, with the reviews and the sign-off."
 }

@@ -211,5 +211,10 @@
   "sim_on": "Simulation active : le projet de loi C-36 est traité comme une loi en vigueur. Rien n'est modifié dans les fichiers de règles.",
   "record_check": "Enregistrer cette vérification",
   "record_check_help": "Mémorise l'état actuel des règles pour que l'application vous avertisse si une règle change.",
-  "check_recorded": "Vérification enregistrée."
+  "check_recorded": "Vérification enregistrée.",
+  "pdf_footer": "Une aide, pas un avis juridique",
+  "pdf_page": "Page",
+  "pdf_not_signed": "Pas encore approuvé.",
+  "pdf_download": "Télécharger le rapport (PDF)",
+  "pdf_help": "Le même rapport qu'à l'écran, avec les révisions et l'approbation."
 }
