@@ -14,7 +14,7 @@ draft answers are kept in st.session_state between clicks.
 
 import streamlit as st
 
-from app import audit, followup, impact, model, registry, results_view
+from app import audit, followup, impact, model, registry, report_view
 from app.i18n import t
 
 STAGES = ["describe", "confirm", "questions", "done"]
@@ -55,15 +55,6 @@ def fact_input(fact, value, key, lang, label=None):
             return "invalid"
         return int(text)
     return text.upper() if fact == "province" else text.lower() if fact == "sector" else text
-
-
-def _impact_text(system, lang):
-    result = impact.estimate(system)
-    if result["level"] is None:
-        return t("impact_unknown", lang)
-    if system.get("org_type") == "federal_government":
-        return f'{t("level", lang)} {result["label"]}'
-    return t(f'impact_{result["label"]}', lang)
 
 
 def render(lang, systems):
@@ -187,6 +178,9 @@ def render(lang, systems):
             system = registry.add_system(
                 systems, st.session_state.intake_name, st.session_state.intake_description,
                 st.session_state.intake_facts, st.session_state.intake_sources,
+                # Keep the words the model relied on, as evidence for the report.
+                quotes={f: item["quote"] for f, item in st.session_state.intake_extracted.items()
+                        if item["quote"] and st.session_state.intake_sources.get(f) == "description"},
             )
             registry.save_registry(systems)
             sources = list(st.session_state.intake_sources.values())
@@ -203,9 +197,8 @@ def render(lang, systems):
         st.subheader(f'{t("done_title", lang)}: {system["name"]}')
         st.success(t("done_saved", lang))
 
-        st.metric(t("impact_level", lang), _impact_text(system, lang), help=t("impact_note", lang))
-        st.markdown(f'**{t("results_title", lang)}**')
-        check = results_view.render(system, lang, key="intake_results")
+        data = report_view.render(system, lang, key="intake_results")
+        check = data["check"]
 
         # Write the check in the audit log, once.
         if "intake_check_logged" not in st.session_state:
