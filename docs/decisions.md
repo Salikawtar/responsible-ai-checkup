@@ -141,3 +141,8 @@ Each entry says what we decided and why. Newest at the bottom.
 - The sidebar can treat Bill C-36 as law, in memory only, to show the alert.
 - Why: the alert cannot be shown otherwise without editing rule files in front of an audience.
 - Honest limit: the switch is shared by all users of the running app. It is a demo aid, not a feature for real use.
+
+## D33. reportlab for the PDF (Nov 21, 2026)
+- The PDF is built with reportlab from the same data as the screen.
+- Why: plain Python, so it installs the same way on a laptop and on Streamlit Cloud, and its built-in fonts cover French accents.
+- Honest limit: built-in fonts do not cover every symbol, so the PDF avoids arrows and special signs.

@@ -6,7 +6,7 @@ and every one of them is written in the audit log.
 
 import streamlit as st
 
-from app import audit, registry, report, review
+from app import audit, export_pdf, registry, report, review
 from app.i18n import t
 
 # Traffic-light colours. Red only for a real failure of a binding rule.
@@ -199,4 +199,13 @@ def render(system, lang, key, systems=None):
             st.markdown(f"- {name}")
 
     st.info(data["disclaimer"])
+
+    # The same report as a PDF. Each download is written in the audit log.
+    st.download_button(
+        t("pdf_download", lang), data=export_pdf.build_pdf(system, lang),
+        file_name=export_pdf.file_name(system, lang), mime="application/pdf",
+        key=f"{key}_pdf", help=t("pdf_help", lang),
+        on_click=audit.log_action,
+        args=(st.session_state.get(f"{key}_reviewer") or "user", "pdf_downloaded", system["id"], {"language": lang}),
+    )
     return data
