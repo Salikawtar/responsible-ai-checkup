@@ -188,5 +188,80 @@
         "quote": ""
       }
     }
+  },
+  {
+    "id": "loanquick",
+    "name": "LoanQuick",
+    "description": {
+      "en": "LoanQuick is a tool our credit union in Quebec uses to approve or refuse small personal loans automatically. No employee looks at the application before the answer is sent.",
+      "fr": "LoanQuick est un outil que notre caisse au Québec utilise pour approuver ou refuser automatiquement de petits prêts personnels. Aucun employé ne regarde la demande avant l'envoi de la réponse."
+    },
+    "facts": {
+      "sector": {
+        "value": "finance",
+        "source": "description",
+        "quote": "approve or refuse small personal loans"
+      },
+      "province": {
+        "value": "QC",
+        "source": "description",
+        "quote": "our credit union in Quebec"
+      },
+      "decides_about_people": {
+        "value": true,
+        "source": "description",
+        "quote": "approve or refuse small personal loans"
+      },
+      "fully_automated": {
+        "value": true,
+        "source": "description",
+        "quote": "approve or refuse small personal loans automatically"
+      },
+      "human_makes_final_decision": {
+        "value": false,
+        "source": "description",
+        "quote": "No employee looks at the application before the answer is sent"
+      },
+      "org_type": {
+        "value": "private_business",
+        "source": "guessed",
+        "quote": ""
+      },
+      "federally_regulated": {
+        "value": false,
+        "source": "guessed",
+        "quote": ""
+      },
+      "whose_info": {
+        "value": "customers",
+        "source": "guessed",
+        "quote": ""
+      },
+      "uses_personal_info": {
+        "value": true,
+        "source": "guessed",
+        "quote": ""
+      },
+      "is_generative": {
+        "value": false,
+        "source": "guessed",
+        "quote": ""
+      },
+      "affects_rights_or_money": {
+        "value": true,
+        "source": "guessed",
+        "quote": ""
+      },
+      "reversibility": {
+        "value": "possible",
+        "source": "guessed",
+        "quote": ""
+      },
+      "data_sensitivity": {
+        "value": "sensitive",
+        "source": "guessed",
+        "quote": ""
+      }
+    }
   }
 ]
