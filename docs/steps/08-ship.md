@@ -24,9 +24,10 @@ Put the app online and make the repo ready for judges and recruiters.
 ### Show it
 - [ ] Record a demo GIF of the HireFast story, save it as `docs/visual/demo.gif`, show it in the README
 - [ ] Add the learning videos to `docs/visual`
-- [ ] Check no key was ever committed, then make the repo public
+- [x] Check no key was ever committed, then make the repo public
 - [ ] Rehearse the demo
-- [ ] Decide on D19 (simplified PIPEDA scope): keep as a stated limit, or change it
+- [x] Decide on D19 (simplified PIPEDA scope): accepted, kept as a stated limit
+- [x] Report card layout: keeps scrolling (D36)
 
 ## Before, now, result
 - **Before:** the app ran only on Kawtar's laptop.
