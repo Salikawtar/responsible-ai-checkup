@@ -15,11 +15,11 @@ Put the app online and make the repo ready for judges and recruiters.
 - [x] `docs/architecture.md` updated to the final structure
 - [x] Decision D34 written
 
-### Kawtar's account steps
-- [ ] Create a separate OpenRouter key with a low spending limit
-- [ ] Deploy on Streamlit Cloud (main file `app/main.py`), paste the key in Settings > Secrets
-- [ ] Put the live link at the top of the README
-- [ ] Try the live app: the four examples, the Bill C-36 switch, a PDF in EN and FR
+### Kawtar's account steps (done Nov 30, 2026)
+- [x] Create a separate OpenRouter key with a low spending limit
+- [x] Deploy on Streamlit Cloud (main file `app/main.py`), paste the key in Settings > Secrets
+- [x] Put the live link at the top of the README
+- [x] Try the live app: the four examples, the Bill C-36 switch, a PDF in EN and FR
 
 ### Show it
 - [ ] Record a demo GIF of the HireFast story, save it as `docs/visual/demo.gif`, show it in the README
@@ -30,6 +30,7 @@ Put the app online and make the repo ready for judges and recruiters.
 
 ## Before, now, result
 - **Before:** the app ran only on Kawtar's laptop.
+- **Live:** https://responsible-ai-checkup.streamlit.app/
 - **Now:** the same code runs online, with the key kept in Streamlit's Secrets box.
 - **Result:** a link anyone can open, and a README that tells the story in two minutes.
 

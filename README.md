@@ -4,7 +4,9 @@ A check-up for your AI project. Describe your AI tool in plain words, answer a f
 
 Built for the AI Ladies Lounge Build Lab 2026. **Not legal advice.**
 
-**Try it online:** _link coming soon_
+**Try it online:** [responsible-ai-checkup.streamlit.app](https://responsible-ai-checkup.streamlit.app/)
+
+The four examples work right away. If the app was asleep, it takes about a minute to wake up.
 
 <!-- Demo GIF goes here: docs/visual/demo.gif -->
 

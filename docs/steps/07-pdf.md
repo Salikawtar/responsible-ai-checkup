@@ -17,7 +17,7 @@ A report that lives only on a screen cannot be attached to a project file, sent 
 - [x] Download button under every report, in the language on screen
 - [x] Each download written in the audit log
 - [x] Tests: 5 new ones, 121 in total
-- [ ] Kawtar downloads a report in both languages (on the live app, step 8)
+- [x] Kawtar downloads a report in both languages (on the live app, Nov 30, 2026)
 
 ## Before, now, result
 - **Before:** the report existed only in the app.
