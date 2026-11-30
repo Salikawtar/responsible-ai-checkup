@@ -22,7 +22,7 @@ Put the app online and make the repo ready for judges and recruiters.
 - [x] Try the live app: the four examples, the Bill C-36 switch, a PDF in EN and FR
 
 ### Show it
-- [ ] Record a demo GIF of the HireFast story, save it as `docs/visual/demo.gif`, show it in the README
+- [x] Demo video (3 min, HireFast, LoanQuick and the C-36 switch, review): https://youtu.be/pPPrdvAf8HQ, shown in the README, script in `docs/visual/demo-video-script.md`
 - [ ] Add the learning videos to `docs/visual`
 - [x] Check no key was ever committed, then make the repo public
 - [ ] Rehearse the demo

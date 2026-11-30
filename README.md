@@ -8,7 +8,11 @@ Built for the AI Ladies Lounge Build Lab 2026. **Not legal advice.**
 
 The four examples work right away. If the app was asleep, it takes about a minute to wake up.
 
-<!-- Demo GIF goes here: docs/visual/demo.gif -->
+**Watch the 3-minute demo:**
+
+[![Watch the demo on YouTube](https://img.youtube.com/vi/pPPrdvAf8HQ/hqdefault.jpg)](https://youtu.be/pPPrdvAf8HQ)
+
+(Script: [docs/visual/demo-video-script.md](docs/visual/demo-video-script.md))
 
 ## The problem
 
