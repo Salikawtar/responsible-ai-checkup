@@ -8,10 +8,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import streamlit as st
 
-from app import audit, impact, intake_screen, registry, report_view, review, rules
+from app import audit, impact, intake_screen, model, registry, report_view, review, rules
 from app.i18n import LANGUAGES, t
 
 st.set_page_config(page_title="Responsible AI Check-up", page_icon="✅", layout="wide")
+
+# Less empty space at the top and a smaller title, so the first screen fits without scrolling.
+st.markdown(
+    """<style>
+    .block-container {padding-top: 1.2rem; padding-bottom: 1rem;}
+    h1 {font-size: 2rem !important; padding-bottom: 0 !important;}
+    </style>""",
+    unsafe_allow_html=True,
+)
 
 # ---- Language switch -------------------------------------------------------
 lang = st.sidebar.radio("Language / Langue", LANGUAGES, format_func=lambda x: x.upper(), horizontal=True)
@@ -23,6 +32,10 @@ st.sidebar.caption(t("sim_title", lang))
 rules.set_simulation("c36_law" if st.sidebar.toggle(t("sim_c36", lang), key="sim_c36") else None)
 if rules.active_simulation():
     st.sidebar.info(t("sim_on", lang))
+
+# Whether the AI model can read any description, or only the examples.
+st.sidebar.divider()
+st.sidebar.caption(t("mode_model" if model.has_key() else "mode_demo", lang))
 
 st.title(t("title", lang))
 st.caption(t("tagline", lang))

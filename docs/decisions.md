@@ -153,3 +153,9 @@ Each entry says what we decided and why. Newest at the bottom.
 - Library versions are fixed in `requirements.txt` so the online app installs what was tested.
 - Why: free hosting made for Streamlit apps, and a public link judges can open without installing anything.
 - Honest limit: files written online (registry, audit log) are wiped when the app restarts. The README says so, and the PDF is the record to keep.
+
+## D35. The input screens fit on one screen (Nov 30, 2026)
+- The "API key is set" notice moved from the middle of the screen to the sidebar. Less space at the top, a smaller title, examples on one line.
+- Confirm screen: facts in four columns, the quote behind each fact in the (?) tooltip, the buttons next to the title. Questions: two columns, "why we ask" in the (?) tooltip.
+- Why: the demo audience should see the whole step at once, without scrolling.
+- Honest limit: the quotes and the "why we ask" text are one hover away instead of always visible. The report card still scrolls: it is a full report.
