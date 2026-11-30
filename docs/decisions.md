@@ -81,6 +81,7 @@ Each entry says what we decided and why. Newest at the bottom.
 - PIPEDA rules apply when a private business handles customer or public information, or is federally regulated, outside QC, BC and AB.
 - Consequence: PIPEDA is "not applicable" to HireFast's job applicants (provincially regulated employer in Ontario).
 - Honest limit: real scope questions (cross-border flows, exemption orders) are more detailed than this.
+- Accepted by Kawtar on Nov 30, 2026. The README lists it as a known limit.
 
 ## D20. Rules reviewed against the official texts (Nov 20, 2026)
 - Kawtar read the official pages for 12 rules and compared them with the rule files.
@@ -159,3 +160,8 @@ Each entry says what we decided and why. Newest at the bottom.
 - Confirm screen: facts in four columns, the quote behind each fact in the (?) tooltip, the buttons next to the title. Questions: two columns, "why we ask" in the (?) tooltip.
 - Why: the demo audience should see the whole step at once, without scrolling.
 - Honest limit: the quotes and the "why we ask" text are one hover away instead of always visible. The report card still scrolls: it is a full report.
+
+## D36. The report card keeps scrolling (Nov 30, 2026)
+- The input screens fit on one screen (D35), but the report card stays a full page that scrolls.
+- Why: it is the full report, the moment of the demo where everything is shown. Folding every finding behind a click would add clicks while presenting and rework the review controls days before the demo.
+- Honest limit: on a laptop screen the report card is 2 to 4 screens long.
