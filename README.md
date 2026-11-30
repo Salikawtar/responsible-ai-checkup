@@ -10,7 +10,7 @@ The four examples work right away. If the app was asleep, it takes about a minut
 
 **Watch the 3-minute demo:**
 
-[![Watch the demo on YouTube](https://img.youtube.com/vi/pPPrdvAf8HQ/hqdefault.jpg)](https://youtu.be/pPPrdvAf8HQ)
+[![Watch the demo on YouTube](https://img.youtube.com/vi/urkn6mAt-IY/hqdefault.jpg)](https://youtu.be/urkn6mAt-IY)
 
 (Script: [docs/visual/demo-video-script.md](docs/visual/demo-video-script.md))
 
