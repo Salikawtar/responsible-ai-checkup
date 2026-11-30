@@ -33,7 +33,7 @@ def _draft_system():
     return {"org_type": None, **{f: facts.get(f) for f in registry.FIELDS}}
 
 
-def fact_input(fact, value, key, lang, label=None):
+def fact_input(fact, value, key, lang, label=None, help=None):
     """Show the right kind of control for a fact and return the chosen value (None = unknown)."""
     kind = registry.FIELDS[fact]
     label = label or t(f"field_{fact}", lang)
@@ -41,12 +41,12 @@ def fact_input(fact, value, key, lang, label=None):
     if kind is bool:
         options = [None, True, False]
         names = {None: unknown, True: t("yes", lang), False: t("no", lang)}
-        return st.selectbox(label, options, index=options.index(value), format_func=names.get, key=key)
+        return st.selectbox(label, options, index=options.index(value), format_func=names.get, key=key, help=help)
     if fact in registry.CHOICES:
         options = [None] + registry.CHOICES[fact]
         return st.selectbox(label, options, index=options.index(value) if value in options else 0,
-                            format_func=lambda v: unknown if v is None else v, key=key)
-    text = st.text_input(label, value="" if value is None else str(value), key=key).strip()
+                            format_func=lambda v: unknown if v is None else v, key=key, help=help)
+    text = st.text_input(label, value="" if value is None else str(value), key=key, help=help).strip()
     if text == "":
         return None
     if kind is int:
@@ -69,19 +69,22 @@ def render(lang, systems):
     # ---- 1. Describe -------------------------------------------------------
     if stage == "describe":
         st.write(t("new_intro", lang))
-        st.info(t("mode_model" if model.has_key() else "mode_demo", lang))
 
-        st.caption(t("examples", lang))
+        # The examples sit on one line, with their label in front, to keep the screen short.
+        # (Whether an API key is set is shown in the sidebar, not here: users do not need it.)
         examples = model.load_demo()
-        for column, example in zip(st.columns(len(examples)), examples):
-            if column.button(example["name"], key=f"intake_example_{example['id']}"):
+        columns = st.columns([1.2] + [1] * len(examples), vertical_alignment="center")
+        columns[0].caption(t("examples", lang))
+        for column, example in zip(columns[1:], examples):
+            if column.button(example["name"], key=f"intake_example_{example['id']}", width="stretch"):
                 st.session_state.intake_text = example["description"][lang]
 
-        description = st.text_area(t("describe_label", lang), key="intake_text", height=140,
+        description = st.text_area(t("describe_label", lang), key="intake_text", height=110,
                                    placeholder=t("describe_placeholder", lang))
-        st.caption(t("new_privacy", lang))
 
-        if st.button(t("read_button", lang), type="primary"):
+        button, note = st.columns([1, 4], vertical_alignment="center")
+        note.caption(t("new_privacy", lang))
+        if button.button(t("read_button", lang), type="primary"):
             try:
                 with st.spinner(t("reading", lang)):
                     result = model.extract_facts(description)
@@ -99,26 +102,32 @@ def render(lang, systems):
     # ---- 2. Confirm --------------------------------------------------------
     elif stage == "confirm":
         extracted = st.session_state.intake_extracted
-        st.subheader(t("confirm_title", lang))
-        st.write(t("confirm_intro", lang))
+        # The buttons sit next to the title, so they are always visible without scrolling.
+        title, ok, again = st.columns([4, 1.3, 1], vertical_alignment="center")
+        title.markdown(f'#### {t("confirm_title", lang)}')
+        confirmed = ok.button(t("confirm_button", lang), type="primary", width="stretch")
+        restart = again.button(t("back", lang), width="stretch")
+        st.caption(t("confirm_intro", lang))
         if st.session_state.intake_dropped:
             names = ", ".join(t(f"field_{f}", lang) for f in st.session_state.intake_dropped)
             st.warning(f'{t("dropped", lang)}: {names}')
 
-        name = st.text_input(t("tool_name", lang), value=st.session_state.intake_name, key="intake_name_box")
+        # The name and the facts are shown in a grid of four columns, so the screen stays short.
+        # Under each fact: where it came from. The words it came from are in the (?) tooltip.
+        cells = st.columns(4)
+        with cells[0]:
+            name = st.text_input(t("tool_name", lang), value=st.session_state.intake_name, key="intake_name_box")
 
         chosen = {}
-        for fact, item in extracted.items():
-            left, right = st.columns([3, 2])
-            with left:
-                chosen[fact] = fact_input(fact, item["value"], f"fact_{fact}", lang)
-            with right:
+        for position, (fact, item) in enumerate(extracted.items(), start=1):
+            if position % 4 == 0:
+                cells = st.columns(4)
+            with cells[position % 4]:
+                quote = f'{t("quote", lang)}: "{item["quote"]}"' if item["quote"] else None
+                chosen[fact] = fact_input(fact, item["value"], f"fact_{fact}", lang, help=quote)
                 st.caption(t(f"src_{item['source']}", lang))
-                if item["quote"]:
-                    st.caption(f'{t("quote", lang)}: "{item["quote"]}"')
 
-        ok, again = st.columns(2)
-        if ok.button(t("confirm_button", lang), type="primary"):
+        if confirmed:
             if not name.strip():
                 st.error(t("err_name", lang))
             elif "invalid" not in chosen.values():
@@ -132,7 +141,7 @@ def render(lang, systems):
                 st.session_state.intake_asked = []
                 st.session_state.intake_stage = "questions"
                 st.rerun()
-        if again.button(t("back", lang)):
+        if restart:
             _reset()
             st.rerun()
 
@@ -146,22 +155,25 @@ def render(lang, systems):
             st.session_state.intake_stage = "done"
             st.rerun()
 
-        st.subheader(t("q_title", lang))
-        st.write(t("q_round1" if questions[0]["round"] == 1 else "q_round2", lang))
-        st.caption(t("q_skip_hint", lang))
+        st.markdown(f'#### {t("q_title", lang)}')
+        st.caption(t("q_round1" if questions[0]["round"] == 1 else "q_round2", lang) + " " + t("q_skip_hint", lang))
 
+        # Questions in two columns. "Why we ask" is in the (?) tooltip next to each question.
         with st.form("intake_questions"):
             answers = {}
-            for q in questions:
-                answers[q["fact"]] = fact_input(q["fact"], None, f"q_{q['fact']}", lang, label=q["question"][lang])
-                if q["why"]:
-                    st.caption(f'{t("q_why", lang)}: {q["why"][lang]}')
-                notes = []
-                if q["rules"]:
-                    notes.append(f'{t("q_needed_by", lang)} {len(q["rules"])} {t("q_rules", lang)}')
-                if q["fact"] in impact.factor_names():
-                    notes.append(t("q_impact", lang))
-                st.caption(" · ".join(notes))
+            for position, q in enumerate(questions):
+                if position % 2 == 0:
+                    cells = st.columns(2)
+                with cells[position % 2]:
+                    why = f'{t("q_why", lang)}: {q["why"][lang]}' if q["why"] else None
+                    answers[q["fact"]] = fact_input(q["fact"], None, f"q_{q['fact']}", lang,
+                                                    label=q["question"][lang], help=why)
+                    notes = []
+                    if q["rules"]:
+                        notes.append(f'{t("q_needed_by", lang)} {len(q["rules"])} {t("q_rules", lang)}')
+                    if q["fact"] in impact.factor_names():
+                        notes.append(t("q_impact", lang))
+                    st.caption(" · ".join(notes))
             submitted = st.form_submit_button(t("q_submit", lang), type="primary")
 
         if submitted and "invalid" not in answers.values():
