@@ -216,5 +216,7 @@
   "pdf_page": "Page",
   "pdf_not_signed": "Not signed off yet.",
   "pdf_download": "Download the report (PDF)",
-  "pdf_help": "The same report as on screen, with the reviews and the sign-off."
+  "pdf_help": "The same report as on screen, with the reviews and the sign-off.",
+  "about_short": "Describe your AI tool in plain words and get a report card on Canadian rules. The AI reads, the rules decide, a person signs.",
+  "about_video": "Watch the demo"
 }
