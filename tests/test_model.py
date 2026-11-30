@@ -27,6 +27,7 @@ def with_key(monkeypatch):
 def no_key(monkeypatch):
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     monkeypatch.setattr(model, "ENV_FILE", model.ROOT / "no-such-file")
+    monkeypatch.setattr(model, "read_secret", lambda name: None)
 
 
 def test_demo_descriptions_work_without_a_key(no_key):
@@ -115,3 +116,21 @@ def test_a_new_system_is_added_with_its_sources(tmp_path):
     assert system["sources"] == {"province": "description"}
     with pytest.raises(ValueError):
         registry.add_system(systems, "Bad", "x", {"employee_count": "lots"}, {})
+
+
+def test_key_is_read_from_streamlit_secrets(no_key, monkeypatch):
+    """Online, the key lives in Streamlit secrets, not in a .env file."""
+    monkeypatch.setattr(model, "read_secret", lambda name: "secret-key" if name == "OPENROUTER_API_KEY" else None)
+    assert model.read_setting("OPENROUTER_API_KEY") == "secret-key"
+    assert model.has_key()
+
+
+def test_environment_wins_over_secrets(monkeypatch):
+    monkeypatch.setenv("OPENROUTER_API_KEY", "env-key")
+    monkeypatch.setattr(model, "read_secret", lambda name: "secret-key")
+    assert model.read_setting("OPENROUTER_API_KEY") == "env-key"
+
+
+def test_no_secrets_file_is_not_an_error():
+    """On a laptop there is no secrets file. That must quietly give None."""
+    assert model.read_secret("SOMETHING_THAT_DOES_NOT_EXIST") is None

@@ -1,6 +1,6 @@
 # Step 7: PDF export
 
-**Status:** Built, waiting for Kawtar to try it · **Model:** Fable, medium
+**Status:** Done, merged (PR #12) · **Model:** Fable, medium
 
 ## Goal
 Download the report card as a PDF, in English or French, with the reviews and the sign-off.
@@ -17,7 +17,7 @@ A report that lives only on a screen cannot be attached to a project file, sent 
 - [x] Download button under every report, in the language on screen
 - [x] Each download written in the audit log
 - [x] Tests: 5 new ones, 121 in total
-- [ ] Kawtar downloads a report in both languages
+- [ ] Kawtar downloads a report in both languages (on the live app, step 8)
 
 ## Before, now, result
 - **Before:** the report existed only in the app.

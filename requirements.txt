@@ -1,5 +1,6 @@
-streamlit
-pyyaml
-requests
-reportlab
-pytest
+# Versions are fixed so the online app (Streamlit Cloud) installs exactly what was tested.
+streamlit==1.67.0
+pyyaml==6.0.3
+requests==2.34.2
+reportlab==5.0.1
+pytest==9.1.1

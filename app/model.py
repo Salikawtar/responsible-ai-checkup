@@ -43,10 +43,31 @@ class ModelError(Exception):
         self.code, self.detail = code, detail
 
 
+def read_secret(name):
+    """Look for a setting in Streamlit secrets (the Secrets box on Streamlit Cloud).
+
+    Returns None when there are no secrets at all, which is normal on a laptop.
+    """
+    try:
+        import streamlit as st
+        value = st.secrets.get(name)
+    except Exception:  # no secrets file, or not running inside Streamlit
+        return None
+    return str(value) if value else None
+
+
 def read_setting(name):
-    """Look for a setting in the environment first, then in the .env file."""
+    """Look for a setting in three places, in this order:
+
+    1. the environment
+    2. Streamlit secrets (used online, on Streamlit Cloud)
+    3. the .env file (used on a laptop)
+    """
     if os.environ.get(name):
         return os.environ[name]
+    secret = read_secret(name)
+    if secret:
+        return secret
     if ENV_FILE.exists():
         for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
             key, _, value = line.partition("=")
