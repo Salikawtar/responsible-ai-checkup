@@ -165,3 +165,8 @@ Each entry says what we decided and why. Newest at the bottom.
 - The input screens fit on one screen (D35), but the report card stays a full page that scrolls.
 - Why: it is the full report, the moment of the demo where everything is shown. Folding every finding behind a click would add clicks while presenting and rework the review controls days before the demo.
 - Honest limit: on a laptop screen the report card is 2 to 4 screens long.
+
+## D37. Logo and short presentation in the sidebar (Nov 30, 2026)
+- An original logo (red shield with a check mark) at the top of the sidebar, a two-line presentation in EN and FR, and links to the demo video and GitHub.
+- Why: a visitor who opens the link without the demo should understand the app in a few seconds.
+- Honest limit: Streamlit keeps the logo small. The Bill C-36 switch stays visible without scrolling.

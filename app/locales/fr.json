@@ -216,5 +216,7 @@
   "pdf_page": "Page",
   "pdf_not_signed": "Pas encore approuvé.",
   "pdf_download": "Télécharger le rapport (PDF)",
-  "pdf_help": "Le même rapport qu'à l'écran, avec les révisions et l'approbation."
+  "pdf_help": "Le même rapport qu'à l'écran, avec les révisions et l'approbation.",
+  "about_short": "Décrivez votre outil d'IA en mots simples et obtenez un bulletin sur les règles canadiennes. L'IA lit, les règles décident, une personne signe.",
+  "about_video": "Voir la démo"
 }
