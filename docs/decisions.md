@@ -146,3 +146,10 @@ Each entry says what we decided and why. Newest at the bottom.
 - The PDF is built with reportlab from the same data as the screen.
 - Why: plain Python, so it installs the same way on a laptop and on Streamlit Cloud, and its built-in fonts cover French accents.
 - Honest limit: built-in fonts do not cover every symbol, so the PDF avoids arrows and special signs.
+
+## D34. Streamlit Cloud, with the key in Streamlit secrets (Nov 30, 2026)
+- The app goes online on Streamlit Cloud. The key is pasted in the app's Secrets box, never in the repo. `read_setting` looks in the environment, then Streamlit secrets, then `.env`.
+- The online app uses its own OpenRouter key with a low spending limit, separate from Kawtar's personal key.
+- Library versions are fixed in `requirements.txt` so the online app installs what was tested.
+- Why: free hosting made for Streamlit apps, and a public link judges can open without installing anything.
+- Honest limit: files written online (registry, audit log) are wiped when the app restarts. The README says so, and the PDF is the record to keep.

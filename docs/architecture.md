@@ -32,8 +32,8 @@ flowchart LR
 | Intake | User types a paragraph. The AI model extracts facts and tags each one: from description, guessed, or missing | People explain in sentences, not forms |
 | Follow-up questions | Asks only about missing facts that change a result (usually 3 to 6) | Avoids a long form and avoids a report full of "can't tell" |
 | Checker | Runs twice: once on the description, once after the answers | Shows how answers changed the result |
-| Report card | One row per rule with a traffic light, evidence, source, confidence, fix | Easy for a non-technical audience |
-| Reviewer | A person accepts, rejects, changes or comments on each finding | The AI helps, a human decides |
+| Report card | A count at the top, then one row per rule with the result, evidence, source and fix. Written from rule files and templates, no AI (D28) | Easy for a non-technical audience, and the same check gives the same words |
+| Reviewer | A person accepts, changes or sets aside each finding (a comment is required to disagree), then signs off | The AI helps, a human decides |
 | PDF | Downloadable report in English or French | Something to attach or send |
 
 ### Storage (behind the scenes)
@@ -42,7 +42,7 @@ flowchart LR
 |---|---|---|
 | Registry | The AI systems being checked and their facts | `data/registry.json` |
 | Rule packs | The rules, grouped by law, plus follow-up questions, impact points, review questions and the coming-next list | `rules/*.yaml` |
-| Audit log | Every reviewer action, never edited or deleted | `data/audit_log.jsonl` |
+| Audit log | Every reviewer action and PDF download, never edited or deleted | `data/audit_log.jsonl` |
 | Translations | Every label in EN and FR | `app/locales/*.json` |
 
 ## How the checker decides
@@ -57,7 +57,7 @@ Is the requirement true?      yes -> Met
                               no  -> Not met
 ```
 
-Proposed laws (for example Bill C-36) are shown as "coming", never as "not met".
+How a "no" is shown depends on the rule's weight (D26): a law or mandatory policy is "not met", a good practice is "suggested", a proposed bill (for example Bill C-36) is "coming", never "not met".
 
 ## Tech stack
 
@@ -65,21 +65,44 @@ Proposed laws (for example Bill C-36) are shown as "coming", never as "not met".
 |---|---|
 | Python | The language for everything |
 | Streamlit | Turns Python into web screens |
+| reportlab | Builds the PDF |
 | YAML | Human-readable rule files |
-| An AI model through an API | Reads the description, drafts explanations |
+| An AI model through OpenRouter | Reads the description, and nothing else |
 | pytest | Automatic tests |
 | Streamlit Cloud | Free hosting for the demo |
 
-## Planned folder layout
+## Folder layout
 
 ```
 responsible-ai-checkup/
-  app/          screens and logic
-    locales/    EN and FR text
-  rules/        one YAML file per rule pack
-  data/         demo systems, audit log
-  tests/        automatic tests
-  docs/         this learning guide
+  app/
+    main.py            the app: sidebar, list of systems, report cards
+    intake_screen.py   the "New check-up" screen: describe, confirm, answer
+    model.py           the only place the app talks to the AI model
+    followup.py        works out which follow-up questions to ask
+    conditions.py      decides if a rule's conditions are true, false or unknown
+    checker.py         applies every rule to one system
+    impact.py          estimates the impact level
+    report.py          builds the report card content as plain data
+    report_view.py     draws the report card on screen, with the review controls
+    export_pdf.py      draws the same content as a PDF
+    review.py          reviews, sign-offs and when they expire
+    audit.py           the audit log
+    registry.py        the AI systems being checked and their facts
+    rules.py           loads and checks the rule packs
+    i18n.py, locales/  English and French text
+  rules/               rule packs, questions, impact points, review questions, coming next
+  data/                demo systems and saved demo answers (registry and audit log are created when the app runs)
+  tests/               automatic tests
+  docs/                this learning guide
+  .streamlit/          example of the online secrets
 ```
 
-This layout will grow as we build. Each step file says which files it adds.
+## Where it runs
+
+| Place | Where the key lives | What lasts |
+|---|---|---|
+| A laptop | `.env` | Everything in `data/` |
+| Streamlit Cloud | The app's Secrets box | Nothing: `data/registry.json` and the audit log are wiped when the app restarts |
+
+`app/model.py` looks for the key in the environment first, then in Streamlit secrets, then in `.env`.
