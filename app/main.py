@@ -29,7 +29,7 @@ st.logo(str(ASSETS / "logo_wide.svg"), size="large", icon_image=str(ASSETS / "lo
 # ---- Language switch -------------------------------------------------------
 lang = st.sidebar.radio("Language / Langue", LANGUAGES, format_func=lambda x: x.upper(), horizontal=True)
 st.sidebar.caption(t("about_short", lang))
-st.sidebar.markdown(f'[{t("about_video", lang)}](https://youtu.be/urkn6mAt-IY) · [GitHub](https://github.com/Salikawtar/responsible-ai-checkup)')
+st.sidebar.markdown(f'[{t("about_video", lang)}](https://youtu.be/ToTZ5nrjHa8) · [GitHub](https://github.com/Salikawtar/responsible-ai-checkup)')
 
 # ---- Demo: "what if a rule changed?" ----------------------------------------
 # Changes one rule in memory only, to show the "a rule changed" alert.
